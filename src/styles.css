@@ -155,6 +155,12 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   .section, .deploy-section { padding: 72px 0; }
 }
 
+/* narrow phones: label above its text so the text keeps the full width */
+@media (max-width: 480px) {
+  .facts { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+  .facts dd + dt { margin-top: 14px; }
+}
+
 /* Motion (MOTION 2): evidence blocks rise in once as they scroll into view */
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 @media (prefers-reduced-motion: no-preference) {
