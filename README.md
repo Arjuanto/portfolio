@@ -18,7 +18,7 @@ All text, projects, links and certificates live in `src/data.js`. A link set to 
 
 - **Resume:** the CV is `public/Arjuanto.pdf`, linked from `profile.resume`. Replace the file to update it.
 - **Kebaya demo:** once the capstone is deployed, add `{ label: 'Live demo', url: '...' }` to its `links`.
-- **Screenshots:** put images in `public/` and set `image: '/file-name.jpg'`, `imageWidth`, `imageHeight` (the file's pixel size, so the layout doesn't shift while it loads) and an `imageAlt` description.
+- **Screenshots:** put images in `public/` and set `image: '/file-name.jpg'`, `imageWidth`, `imageHeight` (the file's pixel size, so the layout doesn't shift while it loads) and an `imageAlt` description. Optionally add `imageSrcSet` with smaller WebP copies (see Portal Guru) so phones download less.
 - **Link preview image:** `public/og.png` (1200×630) is what LinkedIn, WhatsApp and others show when the URL is shared. Re-capture it if the hero text changes.
 
 ## Deploy

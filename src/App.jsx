@@ -94,6 +94,14 @@ function Hero() {
   );
 }
 
+// sizes matches the layout: full width minus gutters on phones, about 660px in the desktop column
+function Shot({ c }) {
+  return (
+    <img className="shot" src={c.image} srcSet={c.imageSrcSet} sizes="(max-width: 820px) calc(100vw - 40px), 660px"
+      alt={c.imageAlt} width={c.imageWidth} height={c.imageHeight} loading="lazy" />
+  );
+}
+
 function CaseStudy({ c }) {
   return (
     <article className="case">
@@ -119,10 +127,10 @@ function CaseStudy({ c }) {
         // the screenshot opens the case's first link (the live site), so clicking the picture does what people expect
         c.links[0] ? (
           <ExtLink href={c.links[0].url} className="shot-link" label={`${c.title}: ${c.links[0].label}`}>
-            <img className="shot" src={c.image} alt={c.imageAlt} width={c.imageWidth} height={c.imageHeight} loading="lazy" />
+            <Shot c={c} />
           </ExtLink>
         ) : (
-          <img className="shot" src={c.image} alt={c.imageAlt} width={c.imageWidth} height={c.imageHeight} loading="lazy" />
+          <Shot c={c} />
         )
       ) : (
         <div className="shot-placeholder">Screenshot coming soon</div>
