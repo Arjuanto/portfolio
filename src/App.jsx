@@ -263,6 +263,25 @@ function Footer() {
   );
 }
 
+// Shown once the hero is off screen; most useful on phones, where the header doesn't stick.
+function BackToTop() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const hero = document.getElementById('top');
+    if (!hero || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(([e]) => setShow(!e.isIntersecting));
+    io.observe(hero);
+    return () => io.disconnect();
+  }, []);
+  return (
+    // scroll to 0 so the header shows too; html's scroll-behavior already respects reduced motion
+    <a href="#top" className="to-top" aria-label="Back to top" hidden={!show}
+      onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0 }); }}>
+      <span aria-hidden="true">↑</span>
+    </a>
+  );
+}
+
 // Reveal the evidence blocks (case studies, server work) as they arrive, so attention lands on them one at a time.
 // Off entirely under prefers-reduced-motion; content is visible without JS.
 function useReveal() {
@@ -299,6 +318,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <BackToTop />
     </>
   );
 }
