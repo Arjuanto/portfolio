@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { profile, cases, moreProjects, deployment, certs } from './data.js';
 
 const isExternal = (url) => url.startsWith('http');
@@ -54,7 +53,7 @@ function Hero() {
   return (
     <section id="top" className="wrap hero">
       <div className="hero-meta">
-        <span className="badge"><span className="dot" aria-hidden="true" />{profile.openTo}</span>
+        <span className="status"><span className="dot" aria-hidden="true" />{profile.openTo}</span>
         <span className="muted">{profile.location}</span>
       </div>
       <p className="hero-name">
@@ -65,13 +64,6 @@ function Hero() {
       <div className="hero-cta">
         <a href="#work" className="btn btn-dark">See selected work</a>
         <a href="#contact" className="btn btn-outline">Get in touch</a>
-      </div>
-      <div className="terminal" aria-label="Example server commands">
-        <div><span className="t-type" style={{ '--n': 33, '--t': '0.6s' }}><span className="t-user">arj@vps</span>:<span className="t-path">~</span>$ systemctl status nginx</span></div>
-        <div className="t-out" style={{ '--t': '1.6s' }}>● nginx.service — active (running)</div>
-        <div><span className="t-type" style={{ '--n': 32, '--t': '2s' }}><span className="t-user">arj@vps</span>:<span className="t-path">~</span>$ php artisan --version</span></div>
-        <div className="t-out" style={{ '--t': '3s' }}>Laravel Framework 13.x · PHP 8.3 · MariaDB · Reverb</div>
-        <div className="t-out" style={{ '--t': '3.3s' }} aria-hidden="true"><span className="t-user">arj@vps</span>:<span className="t-path">~</span>$ <span className="t-cursor">▋</span></div>
       </div>
     </section>
   );
@@ -93,13 +85,13 @@ function CaseStudy({ c }) {
         {c.links.length > 0 && (
           <div className="link-row">
             {c.links.map((l) => (
-              <ExtLink key={l.url} href={l.url} label={`${c.title}: ${l.label}`}>{l.label} →</ExtLink>
+              <ExtLink key={l.url} href={l.url} label={`${c.title}: ${l.label}`}>{l.label}</ExtLink>
             ))}
           </div>
         )}
       </div>
       {c.image ? (
-        <img className="shot" src={c.image} alt={c.imageAlt} loading="lazy" />
+        <img className="shot" src={c.image} alt={c.imageAlt} width={c.imageWidth} height={c.imageHeight} loading="lazy" />
       ) : (
         <div className="shot-placeholder">Screenshot coming soon</div>
       )}
@@ -127,7 +119,7 @@ function Work() {
                 <Tags items={m.stack} />
                 <div className="link-row card-links">
                   {m.links.map((l) => (
-                    <ExtLink key={l.url} href={l.url} label={`${m.title}: ${l.label}`}>{l.label} →</ExtLink>
+                    <ExtLink key={l.url} href={l.url} label={`${m.title}: ${l.label}`}>{l.label}</ExtLink>
                   ))}
                 </div>
               </div>
@@ -174,10 +166,10 @@ function About() {
         <div className="about-text">
           <p>
             I study Informatics at ISB Atma Luhur (since 2023) and spent my internship as the school's de-facto dev and sysadmin at MAN 1 Bangka.
-            I also teach Python to high-school students — which taught me to explain systems as clearly as I build them.
+            I also teach Python to high-school students, which taught me to explain systems as clearly as I build them.
           </p>
           <p>
-            Currently in the ASAH 2026 independent study program — AI Full-Stack Developer path, led by Dicoding and supported by GoTo — where I lead my team’s capstone project.
+            Currently in the ASAH 2026 independent study program (AI Full-Stack Developer path, led by Dicoding and supported by GoTo), where I lead my team’s capstone project.
           </p>
         </div>
       </div>
@@ -202,7 +194,7 @@ function Certifications() {
                 <h3 className="cert-title">{c.title}</h3>
                 <p className="muted small">Dicoding Indonesia · {c.date}</p>
               </div>
-              <ExtLink href={c.url} label={`Verify credential: ${c.title}`}>Verify →</ExtLink>
+              <ExtLink href={c.url} label={`Verify credential: ${c.title}`}>Verify</ExtLink>
             </li>
           ))}
         </ul>
@@ -222,40 +214,23 @@ function Contact() {
           <ExtLink href={profile.linkedin}>LinkedIn</ExtLink>
           {profile.resume && <ExtLink href={profile.resume}>Resume (PDF)</ExtLink>}
         </div>
-        <footer className="footer">
-          <span>© {new Date().getFullYear()} {profile.name} · Bangka, Indonesia</span>
-          <span className="mono">built with React + Vite · deployed on Vercel</span>
-        </footer>
       </div>
     </section>
   );
 }
 
-const REVEAL = '.h2, .h2-sm, .section-intro, .case, .more-title, .card, .deploy-item, .about-text, .cert, .contact-title';
-
-// Fade sections in as they scroll into view. Skipped entirely when the user prefers reduced motion.
-function useReveal() {
-  useEffect(() => {
-    if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches || !('IntersectionObserver' in window)) return;
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        e.target.classList.add('in');
-        io.unobserve(e.target);
-      });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll(REVEAL).forEach((el) => {
-      // stagger siblings in grids so cards don't all pop at once
-      el.style.setProperty('--d', `${([...el.parentNode.children].indexOf(el) % 4) * 90}ms`);
-      el.classList.add('reveal');
-      io.observe(el);
-    });
-    return () => io.disconnect();
-  }, []);
+function Footer() {
+  return (
+    <footer className="wrap site-footer">
+      <div className="footer">
+        <span>© {new Date().getFullYear()} {profile.name} · Bangka, Indonesia</span>
+        <span>Built with React and Vite, deployed on Vercel</span>
+      </div>
+    </footer>
+  );
 }
 
 export default function App() {
-  useReveal();
   return (
     <>
       <a href="#work" className="skip-link">Skip to content</a>
@@ -268,6 +243,7 @@ export default function App() {
         <Certifications />
         <Contact />
       </main>
+      <Footer />
     </>
   );
 }

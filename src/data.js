@@ -7,7 +7,7 @@ export const profile = {
   role: 'Full-stack developer',
   location: 'Bangka, Indonesia · WIB (UTC+7)',
   openTo: 'Open to remote work',
-  headline: 'I build web apps — and keep them running in production.',
+  headline: 'I build web apps, and keep them running in production.',
   intro:
     'I build web apps end to end with Laravel and React, and I deploy them myself. Informatics student at ISB Atma Luhur; during my internship I built web apps for a state high school and ran the Linux server they live on.',
   email: 'arjuantoo@gmail.com',
@@ -27,6 +27,8 @@ export const cases = [
     role: 'Sole developer: design, build, tests, deployment',
     outcome: 'Live at the school, with 42 teacher accounts registered (Nov 2026)',
     image: '/portal-guru-home.jpg',
+    imageWidth: 1900,
+    imageHeight: 989,
     imageAlt: 'Portal Guru home page: one platform for teachers to manage materials, share work and build question banks',
     links: [],
   },
@@ -36,7 +38,7 @@ export const cases = [
     summary:
       'A booking site for a kebaya rental business. Customers pick the event date first and only see kebaya that are actually free, get size-fit suggestions from their measurements, and the owner gets a dashboard of best-selling kebaya and busiest dates.',
     stack: ['React', 'Express', 'PostgreSQL', 'JWT', 'Joi', 'node:test', 'FastAPI'],
-    problem: 'Double bookings — a kebaya must stay blocked for its whole rental period once the deposit is recorded',
+    problem: 'Double bookings: a kebaya must stay blocked for its whole rental period once the deposit is recorded',
     role: 'Lead of a 6-person team (full-stack, data science, ML). Backend owner: API contract, Express REST API and PostgreSQL schema',
     outcome:
       'Double bookings are rejected by the database itself (PostgreSQL exclusion constraint on rental periods), covered by integration tests. Prototype in progress.',
