@@ -1,6 +1,7 @@
-# Arjuanto — Portfolio
+# Arjuanto · Portfolio
 
-Personal portfolio site. React 18 + Vite, no other dependencies.
+Personal portfolio site, live at https://arjuanto.vercel.app. React 18 + Vite, no other dependencies.
+Design direction and the reason behind each visual choice: [DESIGN.md](DESIGN.md).
 
 ## Run locally
 
@@ -15,14 +16,11 @@ Open the URL Vite prints (usually http://localhost:5173).
 
 All text, projects, links and certificates live in `src/data.js`. A link set to `''` is hidden, so there are no dead links.
 
-- **Resume:** export the CV to PDF, save it as `public/cv-arjuanto.pdf`, then set `resume: '/cv-arjuanto.pdf'` in `src/data.js`.
+- **Resume:** the CV is `public/Arjuanto.pdf`, linked from `profile.resume`. Replace the file to update it.
 - **Kebaya demo:** once the capstone is deployed, add `{ label: 'Live demo', url: '...' }` to its `links`.
-- **Screenshots:** put images in `public/` and set `image: '/file-name.jpg'` plus an `imageAlt` description.
+- **Screenshots:** put images in `public/` and set `image: '/file-name.jpg'`, `imageWidth`, `imageHeight` (the file's pixel size, so the layout doesn't shift while it loads) and an `imageAlt` description.
+- **Link preview image:** `public/og.png` (1200×630) is what LinkedIn, WhatsApp and others show when the URL is shared. Re-capture it if the hero text changes.
 
-## Deploy to Vercel
+## Deploy
 
-1. Push this folder to a new GitHub repo (for example `portfolio`).
-2. On vercel.com: **Add New → Project**, import the repo.
-3. Vercel detects Vite automatically (build: `npm run build`, output: `dist`). Click **Deploy**.
-
-Every push to `main` redeploys the site.
+Hosted on Vercel, connected to this repo. Every push to `main` redeploys the site.
