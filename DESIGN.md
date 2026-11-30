@@ -36,7 +36,7 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 3
 ## Layout and components
 
 - Case studies use a fixed Problem / My role / Outcome structure so every claim sits next to its context. Consecutive case studies swap sides on desktop.
-- Header: sticky at every width. Desktop shows the numbered links (01 to 05) and a Resume button. Phones get one compact row (logo, Resume, Menu); Menu opens the same numbered links as a full-width panel, and closes on a link, on Close or on Escape.
+- Header: sticky at every width. Desktop shows the numbered links (01 to 05) and a Resume button. Phones get one compact row: logo, a page marker naming the section being read ("02 Deployment ⌄", like the running header of a printed report), and Resume. Tapping the marker opens the numbered contents as a panel (closes on a link, on the marker or on Escape). Under the header, five hairline segments, one per section, fill green as each section is read, so the reader always sees where they are and how much is left.
 - Cards are used only for lists of same-kind items (side projects, credentials), where equal size is honest: no item is more important than another.
 - Shadows: none. Borders and color blocks separate surfaces.
 

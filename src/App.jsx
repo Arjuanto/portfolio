@@ -70,6 +70,38 @@ function useNavBar(navRef, active) {
   return bar;
 }
 
+// One segment per section, filled by how far the reader is through it. Written straight to CSS vars, no re-render per scroll.
+function useReadProgress() {
+  const ref = useRef(null);
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const segs = ref.current?.children;
+      if (!segs) return;
+      const mid = window.scrollY + window.innerHeight / 2;
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      nav.forEach(([id], i) => {
+        const el = document.getElementById(id);
+        if (!el || !segs[i]) return;
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        const p = atEnd ? 1 : Math.min(1, Math.max(0, (mid - top) / el.offsetHeight));
+        segs[i].style.setProperty('--p', p.toFixed(3));
+      });
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+  return ref;
+}
+
 function Header() {
   const active = useActiveSection();
   const navRef = useRef(null);
@@ -82,12 +114,23 @@ function Header() {
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
+  const progressRef = useReadProgress();
+  const idx = nav.findIndex(([id]) => id === active);
+  const current = idx >= 0 ? nav[idx][1] : 'Contents';
   return (
     <header className={`site-header${open ? ' is-open' : ''}`}>
       <div className="wrap header-inner">
         <a href="#top" className="logo link" onClick={() => setOpen(false)}>
           {profile.shortName}<span className="accent">_</span>
         </a>
+        {/* phones: the header names the section you're in, like a page marker in a printed report; tap for the contents */}
+        <button type="button" className="section-btn" aria-expanded={open} aria-controls="main-nav"
+          aria-label={`Sections, now reading: ${current}`} onClick={() => setOpen((o) => !o)}>
+          <span key={current} className="section-now">
+            {idx >= 0 && <span className="nav-num">0{idx + 1}</span>}{current}
+          </span>
+          <span className="chev" aria-hidden="true" />
+        </button>
         <nav id="main-nav" aria-label="Main" className="nav" ref={navRef}
           onClick={(e) => e.target.closest('a') && setOpen(false)}>
           {nav.map(([id, label], i) => (
@@ -98,10 +141,9 @@ function Header() {
           <span className="nav-bar" aria-hidden="true" style={{ '--x': `${bar.x}px`, '--w': `${bar.w}px` }} />
         </nav>
         {profile.resume && <a href={profile.resume} className="btn btn-dark btn-sm">Resume</a>}
-        <button type="button" className="btn btn-outline btn-sm menu-btn" aria-expanded={open} aria-controls="main-nav"
-          onClick={() => setOpen((o) => !o)}>
-          {open ? 'Close' : 'Menu'}
-        </button>
+      </div>
+      <div className="read-progress" aria-hidden="true" ref={progressRef}>
+        {nav.map(([id]) => <span key={id} />)}
       </div>
     </header>
   );
