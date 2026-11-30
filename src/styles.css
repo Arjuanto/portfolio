@@ -50,7 +50,6 @@ section[id] { scroll-margin-top: var(--header-h, 72px); }.header-inner { display
 /* same green numbers as the section headings, so the nav reads as the report's table of contents */
 .nav-num { margin-right: 6px; font-family: var(--display); font-size: 12px; font-weight: 700; color: var(--accent-text); }
 .nav a:hover, .logo:hover, .btn:hover { text-decoration: underline; text-underline-offset: 4px; }
-/* current section: accent color plus a thick underline, so it isn't marked by color alone */
 .nav { position: relative; }
 /* current section: accent color plus a bar under the link (moved by JS), so it isn't marked by color alone */
 .nav a[aria-current] { color: var(--accent-text); }
@@ -65,7 +64,7 @@ section[id] { scroll-margin-top: var(--header-h, 72px); }.header-inner { display
 .hero-name { margin-top: 32px; font-family: var(--display); font-weight: 700; font-size: 28px; letter-spacing: -0.01em; }
 .hero-title { margin-top: 16px; max-width: 1120px; font-family: var(--display); font-weight: 700; font-size: clamp(44px, 7.4vw, 104px); line-height: 0.98; letter-spacing: -0.03em; }
 /* the one phrase that carries the pitch gets the accent */
-.hl { color: var(--accent-text); background: linear-gradient(currentColor, currentColor) 0 94% / 100% 0.07em no-repeat; }
+.hl { color: var(--accent-text); }
 .hero-intro { margin-top: 28px; max-width: 680px; font-size: 20px; line-height: 1.6; color: #4a4a45; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 8px; text-decoration: none; font-weight: 500; transition: background-color 0.15s ease, color 0.15s ease; }
@@ -190,15 +189,13 @@ section[id] { scroll-margin-top: var(--header-h, 72px); }.header-inner { display
 
 /* Motion (MOTION 2): evidence blocks rise in once as they scroll into view */
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
-@keyframes draw { from { background-size: 0% 0.07em; } }
 @media (prefers-reduced-motion: no-preference) {
-  /* hero, once on load: lines arrive in reading order, then the pitch phrase gets underlined */
+  /* hero, once on load: lines arrive in reading order */
   .hero-meta, .hero-name, .hero-title, .hero-intro, .hero-cta { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
   .hero-name { animation-delay: 80ms; }
   .hero-title { animation-delay: 160ms; }
   .hero-intro { animation-delay: 320ms; }
   .hero-cta { animation-delay: 420ms; }
-  .hl { animation: draw 0.8s cubic-bezier(0.6, 0, 0.2, 1) 0.9s backwards; }
   .shot-link .shot { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .shot-link:hover .shot { transform: scale(1.03); }
   .nav-bar { transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }

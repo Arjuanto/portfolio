@@ -12,11 +12,11 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 3
 - ENERGY 2: a big, sure headline and two solid color blocks, but no decoration that does not carry content.
 - RHYTHM 3: every section has its own composition: oversized hero type, case studies that alternate sides, a full-width green deployment block, a two-column about, a credential list, a dark contact block.
 - MOTION 3 (raised from 2 on 2026-12-01 at Arjuanto's request): every motion points at something.
-  - Hero, once on load: lines arrive in reading order, then "running in production." gets a green underline drawn left to right.
+  - Hero, once on load: lines arrive in reading order. (A drawn underline under "running in production." was tried and removed on 2026-12-01.)
   - Evidence blocks (case studies, deployment items) rise in once as they scroll into view.
   - A clickable screenshot zooms slightly inside its frame and shows its link label ("Live site ↗"), so it reads as a link. On touch screens the label is always shown.
   - The nav's current-section bar slides from link to link.
-  - Short color transitions on buttons. Nothing loops. All movement is off under `prefers-reduced-motion: reduce`; the underline and bar still appear, just without moving.
+  - Short color transitions on buttons. Nothing loops. All movement is off under `prefers-reduced-motion: reduce`; the nav bar still appears, just without moving.
 
 ## Palette
 
