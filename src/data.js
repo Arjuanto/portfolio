@@ -13,8 +13,7 @@ export const profile = {
   email: 'arjuantoo@gmail.com',
   github: 'https://github.com/Arjuanto',
   linkedin: 'https://www.linkedin.com/in/arjuanto-0715b02a4/',
-  // Export the CV to PDF, save it as public/cv-arjuanto.pdf, then set: '/cv-arjuanto.pdf'
-  resume: '',
+  resume: '/Arjuanto.pdf',
 };
 
 export const cases = [
