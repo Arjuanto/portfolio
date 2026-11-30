@@ -141,3 +141,35 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   .panel { padding: 28px 20px; }
   .section { padding: 72px 0; }
 }
+
+/* Motion — only for people who haven't asked their OS to reduce it */
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes type { from { width: 0; } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(31, 138, 85, 0.45); } 100% { box-shadow: 0 0 0 8px rgba(31, 138, 85, 0); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* "backwards" fill: hidden before start, then normal styles take over so hover transforms still work */
+  .hero > * { animation: rise 0.7s ease backwards; }
+  .hero > :nth-child(2) { animation-delay: 0.08s; }
+  .hero > :nth-child(3) { animation-delay: 0.16s; }
+  .hero > :nth-child(4) { animation-delay: 0.24s; }
+  .hero > :nth-child(5) { animation-delay: 0.32s; }
+  .hero > :nth-child(6) { animation-delay: 0.4s; }
+
+  .t-type { display: inline-block; vertical-align: bottom; overflow: hidden; width: calc((var(--n) + 1) * 1ch); animation: type 0.9s steps(var(--n)) var(--t) backwards; }
+  .t-out { animation: appear 0.3s ease var(--t) backwards; }
+  .t-cursor { animation: blink 1s steps(1) infinite; }
+  .dot { animation: pulse 1.8s ease-out infinite; }
+
+  .reveal { opacity: 0; }
+  .reveal.in { opacity: 1; animation: rise 0.6s ease var(--d, 0ms) backwards; }
+
+  .btn, .card, .cert, .shot { transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease; }
+  @media (hover: hover) {
+    .card:hover, .cert:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(20, 20, 20, 0.08); }
+    .shot:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(20, 20, 20, 0.12); }
+    .btn:hover { transform: translateY(-1px); }
+  }
+}

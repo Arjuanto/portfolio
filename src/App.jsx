@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { profile, cases, moreProjects, deployment, certs } from './data.js';
 
 const isExternal = (url) => url.startsWith('http');
@@ -66,10 +67,11 @@ function Hero() {
         <a href="#contact" className="btn btn-outline">Get in touch</a>
       </div>
       <div className="terminal" aria-label="Example server commands">
-        <div><span className="t-user">arj@vps</span>:<span className="t-path">~</span>$ systemctl status nginx</div>
-        <div className="t-out">● nginx.service — active (running)</div>
-        <div><span className="t-user">arj@vps</span>:<span className="t-path">~</span>$ php artisan --version</div>
-        <div className="t-out">Laravel Framework 13.x · PHP 8.3 · MariaDB · Reverb</div>
+        <div><span className="t-type" style={{ '--n': 33, '--t': '0.6s' }}><span className="t-user">arj@vps</span>:<span className="t-path">~</span>$ systemctl status nginx</span></div>
+        <div className="t-out" style={{ '--t': '1.6s' }}>● nginx.service — active (running)</div>
+        <div><span className="t-type" style={{ '--n': 32, '--t': '2s' }}><span className="t-user">arj@vps</span>:<span className="t-path">~</span>$ php artisan --version</span></div>
+        <div className="t-out" style={{ '--t': '3s' }}>Laravel Framework 13.x · PHP 8.3 · MariaDB · Reverb</div>
+        <div className="t-out" style={{ '--t': '3.3s' }} aria-hidden="true"><span className="t-user">arj@vps</span>:<span className="t-path">~</span>$ <span className="t-cursor">▋</span></div>
       </div>
     </section>
   );
@@ -229,7 +231,31 @@ function Contact() {
   );
 }
 
+const REVEAL = '.h2, .h2-sm, .section-intro, .case, .more-title, .card, .deploy-item, .about-text, .cert, .contact-title';
+
+// Fade sections in as they scroll into view. Skipped entirely when the user prefers reduced motion.
+function useReveal() {
+  useEffect(() => {
+    if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll(REVEAL).forEach((el) => {
+      // stagger siblings in grids so cards don't all pop at once
+      el.style.setProperty('--d', `${([...el.parentNode.children].indexOf(el) % 4) * 90}ms`);
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+    return () => io.disconnect();
+  }, []);
+}
+
 export default function App() {
+  useReveal();
   return (
     <>
       <a href="#work" className="skip-link">Skip to content</a>
