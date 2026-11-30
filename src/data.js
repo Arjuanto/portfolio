@@ -8,6 +8,8 @@ export const profile = {
   location: 'Bangka, Indonesia · WIB (UTC+7)',
   openTo: 'Open to remote work',
   headline: 'I build web apps, and keep them running in production.',
+  // Part of the headline shown in the accent color. Must appear in `headline` exactly.
+  headlineAccent: 'running in production.',
   intro:
     'I build web apps end to end with Laravel and React, and I deploy them myself. Informatics student at ISB Atma Luhur; during my internship I built web apps for a state high school and ran the Linux server they live on.',
   email: 'arjuantoo@gmail.com',

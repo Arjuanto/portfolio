@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { profile, cases, moreProjects, deployment, certs } from './data.js';
 
 const isExternal = (url) => url.startsWith('http');
@@ -59,7 +60,11 @@ function Hero() {
       <p className="hero-name">
         {profile.name} <span className="muted-strong">· {profile.role}</span>
       </p>
-      <h1 className="hero-title">{profile.headline}</h1>
+      <h1 className="hero-title">
+        {profile.headline.split(profile.headlineAccent)[0]}
+        <span className="hl">{profile.headline.includes(profile.headlineAccent) ? profile.headlineAccent : ''}</span>
+        {profile.headline.split(profile.headlineAccent)[1]}
+      </h1>
       <p className="hero-intro">{profile.intro}</p>
       <div className="hero-cta">
         <a href="#work" className="btn btn-dark">See selected work</a>
@@ -103,7 +108,7 @@ function Work() {
   return (
     <section id="work" className="section">
       <div className="wrap">
-        <p className="eyebrow accent-text">01 / Selected work</p>
+        <p className="label"><span className="num">01</span>Selected work</p>
         <h2 className="h2 h2-gap">Selected projects, told as case studies.</h2>
         {cases.map((c) => <CaseStudy key={c.title} c={c} />)}
 
@@ -136,7 +141,7 @@ function Deployment() {
     <section id="deployment" className="deploy-section">
       <div className="wrap">
         <div className="panel">
-          <p className="eyebrow accent-text">02 / Deployment</p>
+          <p className="label"><span className="num">02</span>Deployment</p>
           <h2 className="h2-sm">I deploy what I build.</h2>
           <p className="panel-intro">
             Besides writing the apps, I set up and maintained the school’s Linux server (KVM VPS) during my internship, Mar–Jul 2026.
@@ -160,7 +165,7 @@ function About() {
     <section id="about" className="wrap section-plain">
       <div className="split">
         <div>
-          <p className="eyebrow accent-text">03 / About</p>
+          <p className="label"><span className="num">03</span>About</p>
           <h2 className="h2">Developer who also teaches.</h2>
         </div>
         <div className="about-text">
@@ -181,7 +186,7 @@ function Certifications() {
   return (
     <section id="certs" className="section">
       <div className="wrap">
-        <p className="eyebrow accent-text">04 / Certifications</p>
+        <p className="label"><span className="num">04</span>Certifications</p>
         <h2 className="h2">Verified coursework.</h2>
         <p className="section-intro">
           Dicoding Indonesia courses completed Aug–Nov 2026, alongside the ASAH program. Each one links to its official credential.
@@ -207,6 +212,7 @@ function Contact() {
   return (
     <section id="contact" className="section contact">
       <div className="wrap">
+        <p className="label"><span className="num">05</span>Contact</p>
         <h2 className="contact-title">Have a project or a role? Let’s talk.</h2>
         <a href={`mailto:${profile.email}`} className="email link">{profile.email}</a>
         <div className="link-row contact-links">
@@ -230,7 +236,29 @@ function Footer() {
   );
 }
 
+// Reveal the evidence blocks (case studies, server work) as they arrive, so attention lands on them one at a time.
+// Off entirely under prefers-reduced-motion; content is visible without JS.
+function useReveal() {
+  useEffect(() => {
+    if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('.case, .deploy-item').forEach((el) => {
+      el.style.setProperty('--d', `${[...el.parentNode.children].indexOf(el) % 4 * 100}ms`);
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+    return () => io.disconnect();
+  }, []);
+}
+
 export default function App() {
+  useReveal();
   return (
     <>
       <a href="#work" className="skip-link">Skip to content</a>

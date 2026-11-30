@@ -1,39 +1,42 @@
 # DESIGN.md
 
-> DRAFT written by Claude from the existing design on 2026-11-30. Arjuanto to confirm or correct each line.
+> Direction chosen by Arjuanto on 2026-11-30: "bolder and more confident". Written up by Claude; correct any line that is off.
 
 ## Identity
 
 Portfolio of Arjuanto, a full-stack developer (Laravel, React) who also runs the servers his apps live on.
-Audience: recruiters and tech leads skimming for evidence. The site should read like a well-kept case-study document: calm, specific, easy to verify.
+Audience: recruiters and tech leads skimming for evidence. The site should feel confident and editorial, while every claim stays verifiable.
 
-Dial: ENERGY 1 / RHYTHM 2 / MOTION 1
+Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
 
-- ENERGY 1: the evidence (projects, server work, credentials) is the point; the design stays out of its way.
-- RHYTHM 2: sections share one grid but change composition (case-study split, boxed deployment panel, two-column about, credential list).
-- MOTION 1: hover and press states only. No load or scroll animation.
+- ENERGY 2: a big, sure headline and two solid color blocks, but no decoration that does not carry content.
+- RHYTHM 3: every section has its own composition: oversized hero type, case studies that alternate sides, a full-width green deployment block, a two-column about, a credential list, a dark contact block.
+- MOTION 2: the evidence blocks (case studies, deployment items) rise in once as they scroll into view, plus short color transitions on buttons. Nothing loops. All of it is off under `prefers-reduced-motion: reduce`.
 
 ## Palette
 
 - Background `#f6f5f1` (warm paper), text `#141414`, body copy `#3e3e3a`: warm neutrals so long case studies read like print, not a dashboard.
-- One accent: green `#1f8a55` (dot, logo underscore) and its darker text shade `#1f6b45` (section labels, links on hover, email). Green echoes "service active (running)": the deploy side of the story.
-- Theme: light only. Reason: long-form reading of case studies and recruiters printing or screenshotting pages. A dark toggle is not planned unless this reason stops holding.
+- One accent: green `#1f6b45` (the status dot and focus ring use the brighter `#1f8a55`). Green echoes "service active (running)": the deploy side of the story.
+  - Used as text: the headline phrase "running in production.", section numbers, links on hover.
+  - Used once as a solid block: the Deployment section, because running servers is what sets this portfolio apart.
+- Ink `#141414` as a block only for the closing Contact section, so the page ends on the ask. Inside it the accent lightens to `#3fbf7f` for contrast.
+- Theme: light only. Reason: long-form reading of case studies and recruiters printing or screenshotting pages. The two solid blocks give the page its dark moments.
 
 ## Typography
 
-- Space Grotesk (headings, logo): technical shapes that still feel human, matching "developer who also teaches".
-- Inter (body): chosen for readability of dense case-study text at 15–20px.
+- Space Grotesk (headings, logo, section numbers): technical shapes that still feel human, matching "developer who also teaches". The hero headline scales up to 104px to make the pitch the focal point.
+- Inter (body): readability of dense case-study text at 15-20px.
 - JetBrains Mono: only for names of real tools (stack tags, deployment tool labels), so code-like type marks literal technology, never decoration.
 
 ## Layout and components
 
-- Case studies use a fixed Problem / My role / Outcome structure so every claim sits next to its context.
+- Case studies use a fixed Problem / My role / Outcome structure so every claim sits next to its context. Consecutive case studies swap sides on desktop.
 - Cards are used only for lists of same-kind items (side projects, credentials), where equal size is honest: no item is more important than another.
-- Shadows: none at rest. Borders separate surfaces.
+- Shadows: none. Borders and color blocks separate surfaces.
 
 ## Identity motif
 
-Numbered section labels in the accent green ("01 / Selected work" ... "04 / Certifications") plus the Problem / My role / Outcome rows: the page is structured like a report.
+Oversized green section numbers ("01" to "05") next to a small label, plus the Problem / My role / Outcome rows: the page is structured like a confident report.
 
 ## Content rules
 
