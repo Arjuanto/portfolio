@@ -29,3 +29,5 @@ Hosted on Vercel, connected to this repo. Every push to `main` redeploys the sit
 
 Vercel Web Analytics (cookieless) is loaded by one script tag in `index.html` and must stay enabled in the project's Analytics tab on Vercel.
 The free (Hobby) plan shows visitors, pages, referrers, countries, devices and browsers. UTM parameters (`?utm_source=...`) need the paid Web Analytics Plus, so tagged links are not visible on the free plan.
+
+To see which application a visit came from, share a per-company link instead: `https://arjuanto.vercel.app/for/company-name` (lowercase, dashes, one segment). `vercel.json` serves the normal page there, and the path shows up under **Pages** in Analytics. Any other unknown path still returns 404.
