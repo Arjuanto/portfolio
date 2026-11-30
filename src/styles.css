@@ -88,6 +88,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 /* alternate sides so consecutive case studies don't read as one template */
 .case:nth-of-type(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 .case:nth-of-type(even) > :first-child { order: 2; }
+.shot-link { display: block; align-self: start; border-radius: 12px; }
+.shot-link:hover .shot { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
 .shot-placeholder { min-height: 340px; border-radius: 12px; background: #e9e7e0; border: 1px dashed #bdbab0; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 14px; }
 
 .more { border-top: 1px solid var(--line); padding-top: 48px; }

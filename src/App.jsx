@@ -96,7 +96,14 @@ function CaseStudy({ c }) {
         )}
       </div>
       {c.image ? (
-        <img className="shot" src={c.image} alt={c.imageAlt} width={c.imageWidth} height={c.imageHeight} loading="lazy" />
+        // the screenshot opens the case's first link (the live site), so clicking the picture does what people expect
+        c.links[0] ? (
+          <ExtLink href={c.links[0].url} className="shot-link" label={`${c.title}: ${c.links[0].label}`}>
+            <img className="shot" src={c.image} alt={c.imageAlt} width={c.imageWidth} height={c.imageHeight} loading="lazy" />
+          </ExtLink>
+        ) : (
+          <img className="shot" src={c.image} alt={c.imageAlt} width={c.imageWidth} height={c.imageHeight} loading="lazy" />
+        )
       ) : (
         <div className="shot-placeholder">Screenshot coming soon</div>
       )}

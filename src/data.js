@@ -32,7 +32,7 @@ export const cases = [
     imageWidth: 1900,
     imageHeight: 989,
     imageAlt: 'Portal Guru home page: one platform for teachers to manage materials, share work and build question banks',
-    links: [],
+    links: [{ label: 'Live site', url: 'https://guru.man1bangka.sch.id/' }],
   },
   {
     meta: 'ASAH 2026 Capstone · Team lead · Nov–Dec 2026 · In progress',
