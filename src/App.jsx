@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { profile, cases, moreProjects, deployment, certs } from './data.js';
 
 const isExternal = (url) => url.startsWith('http');
@@ -44,25 +44,49 @@ function useActiveSection() {
     }, { rootMargin: '-45% 0px -50% 0px' });
     const top = document.getElementById('top');
     [top, ...nav.map(([id]) => document.getElementById(id))].forEach((el) => el && io.observe(el));
-    return () => io.disconnect();
+    // the last section is too short to reach mid-screen, so mark it once the page is scrolled to the bottom
+    const atEnd = () => {
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) setActive(nav[nav.length - 1][0]);
+    };
+    window.addEventListener('scroll', atEnd, { passive: true });
+    return () => { io.disconnect(); window.removeEventListener('scroll', atEnd); };
   }, []);
   return active;
 }
 
+// Places the bar under the current nav link; CSS animates the move. Re-measured when fonts load or the window resizes.
+function useNavBar(navRef, active) {
+  const [bar, setBar] = useState({ x: 0, w: 0 });
+  useLayoutEffect(() => {
+    const measure = () => {
+      const link = navRef.current?.querySelector(`a[href="#${active}"]`);
+      setBar(link ? { x: link.offsetLeft, w: link.offsetWidth } : { x: 0, w: 0 });
+    };
+    measure();
+    document.fonts?.ready.then(measure);
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [navRef, active]);
+  return bar;
+}
+
 function Header() {
   const active = useActiveSection();
+  const navRef = useRef(null);
+  const bar = useNavBar(navRef, active);
   return (
     <header className="site-header">
       <div className="wrap header-inner">
         <a href="#top" className="logo link">
           {profile.shortName}<span className="accent">_</span>
         </a>
-        <nav aria-label="Main" className="nav">
+        <nav aria-label="Main" className="nav" ref={navRef}>
           {nav.map(([id, label], i) => (
             <a key={id} href={`#${id}`} className="link" aria-current={active === id ? 'true' : undefined}>
               <span className="nav-num" aria-hidden="true">0{i + 1}</span>{label}
             </a>
           ))}
+          <span className="nav-bar" aria-hidden="true" style={{ '--x': `${bar.x}px`, '--w': `${bar.w}px` }} />
         </nav>
         {profile.resume && <a href={profile.resume} className="btn btn-dark btn-sm">Resume</a>}
       </div>
@@ -128,6 +152,7 @@ function CaseStudy({ c }) {
         c.links[0] ? (
           <ExtLink href={c.links[0].url} className="shot-link" label={`${c.title}: ${c.links[0].label}`}>
             <Shot c={c} />
+            <span className="shot-cta" aria-hidden="true">{c.links[0].label} ↗</span>
           </ExtLink>
         ) : (
           <Shot c={c} />

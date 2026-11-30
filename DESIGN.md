@@ -7,11 +7,16 @@
 Portfolio of Arjuanto, a full-stack developer (Laravel, React) who also runs the servers his apps live on.
 Audience: recruiters and tech leads skimming for evidence. The site should feel confident and editorial, while every claim stays verifiable.
 
-Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
+Dial: ENERGY 2 / RHYTHM 3 / MOTION 3
 
 - ENERGY 2: a big, sure headline and two solid color blocks, but no decoration that does not carry content.
 - RHYTHM 3: every section has its own composition: oversized hero type, case studies that alternate sides, a full-width green deployment block, a two-column about, a credential list, a dark contact block.
-- MOTION 2: the evidence blocks (case studies, deployment items) rise in once as they scroll into view, plus short color transitions on buttons. Nothing loops. All of it is off under `prefers-reduced-motion: reduce`.
+- MOTION 3 (raised from 2 on 2026-12-01 at Arjuanto's request): every motion points at something.
+  - Hero, once on load: lines arrive in reading order, then "running in production." gets a green underline drawn left to right.
+  - Evidence blocks (case studies, deployment items) rise in once as they scroll into view.
+  - A clickable screenshot zooms slightly inside its frame and shows its link label ("Live site ↗"), so it reads as a link. On touch screens the label is always shown.
+  - The nav's current-section bar slides from link to link.
+  - Short color transitions on buttons. Nothing loops. All movement is off under `prefers-reduced-motion: reduce`; the underline and bar still appear, just without moving.
 
 ## Palette
 
