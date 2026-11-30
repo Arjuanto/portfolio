@@ -28,4 +28,4 @@ Hosted on Vercel, connected to this repo. Every push to `main` redeploys the sit
 ## Analytics
 
 Vercel Web Analytics (cookieless) is loaded by one script tag in `index.html` and must stay enabled in the project's Analytics tab on Vercel.
-To see which application a visit came from, share tagged links such as `https://arjuanto.vercel.app/?utm_source=company-name`; they show up under UTM Parameters in the dashboard.
+The free (Hobby) plan shows visitors, pages, referrers, countries, devices and browsers. UTM parameters (`?utm_source=...`) need the paid Web Analytics Plus, so tagged links are not visible on the free plan.
