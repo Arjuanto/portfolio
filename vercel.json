@@ -1,3 +1,6 @@
 {
-  "rewrites": [{ "source": "/for/:company", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/for/:company", "destination": "/index.html" },
+    { "source": "/for/:company/", "destination": "/index.html" }
+  ]
 }
