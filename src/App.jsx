@@ -74,13 +74,22 @@ function Header() {
   const active = useActiveSection();
   const navRef = useRef(null);
   const bar = useNavBar(navRef, active);
+  // phone menu panel; the button is hidden on desktop, where the links are always shown
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
   return (
-    <header className="site-header">
+    <header className={`site-header${open ? ' is-open' : ''}`}>
       <div className="wrap header-inner">
-        <a href="#top" className="logo link">
+        <a href="#top" className="logo link" onClick={() => setOpen(false)}>
           {profile.shortName}<span className="accent">_</span>
         </a>
-        <nav aria-label="Main" className="nav" ref={navRef}>
+        <nav id="main-nav" aria-label="Main" className="nav" ref={navRef}
+          onClick={(e) => e.target.closest('a') && setOpen(false)}>
           {nav.map(([id, label], i) => (
             <a key={id} href={`#${id}`} className="link" aria-current={active === id ? 'true' : undefined}>
               <span className="nav-num" aria-hidden="true">0{i + 1}</span>{label}
@@ -89,6 +98,10 @@ function Header() {
           <span className="nav-bar" aria-hidden="true" style={{ '--x': `${bar.x}px`, '--w': `${bar.w}px` }} />
         </nav>
         {profile.resume && <a href={profile.resume} className="btn btn-dark btn-sm">Resume</a>}
+        <button type="button" className="btn btn-outline btn-sm menu-btn" aria-expanded={open} aria-controls="main-nav"
+          onClick={() => setOpen((o) => !o)}>
+          {open ? 'Close' : 'Menu'}
+        </button>
       </div>
     </header>
   );
