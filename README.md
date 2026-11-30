@@ -24,3 +24,8 @@ All text, projects, links and certificates live in `src/data.js`. A link set to 
 ## Deploy
 
 Hosted on Vercel, connected to this repo. Every push to `main` redeploys the site.
+
+## Analytics
+
+Vercel Web Analytics (cookieless) is loaded by one script tag in `index.html` and must stay enabled in the project's Analytics tab on Vercel.
+To see which application a visit came from, share tagged links such as `https://arjuanto.vercel.app/?utm_source=company-name`; they show up under UTM Parameters in the dashboard.
