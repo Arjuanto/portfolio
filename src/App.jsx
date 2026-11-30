@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { profile, cases, moreProjects, deployment, certs } from './data.js';
 
 const isExternal = (url) => url.startsWith('http');
@@ -26,14 +26,31 @@ function Tags({ items }) {
   );
 }
 
+const nav = [
+  ['work', 'Work'],
+  ['deployment', 'Deployment'],
+  ['about', 'About'],
+  ['certs', 'Certifications'],
+  ['contact', 'Contact'],
+];
+
+// Which section is in the middle of the screen, so the nav shows where the reader is on a long page.
+function useActiveSection() {
+  const [active, setActive] = useState('');
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    const top = document.getElementById('top');
+    [top, ...nav.map(([id]) => document.getElementById(id))].forEach((el) => el && io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  return active;
+}
+
 function Header() {
-  const nav = [
-    ['#work', 'Work'],
-    ['#deployment', 'Deployment'],
-    ['#about', 'About'],
-    ['#certs', 'Certifications'],
-    ['#contact', 'Contact'],
-  ];
+  const active = useActiveSection();
   return (
     <header className="site-header">
       <div className="wrap header-inner">
@@ -41,10 +58,13 @@ function Header() {
           {profile.shortName}<span className="accent">_</span>
         </a>
         <nav aria-label="Main" className="nav">
-          {nav.map(([href, label]) => (
-            <a key={href} href={href} className="link">{label}</a>
+          {nav.map(([id, label], i) => (
+            <a key={id} href={`#${id}`} className="link" aria-current={active === id ? 'true' : undefined}>
+              <span className="nav-num" aria-hidden="true">0{i + 1}</span>{label}
+            </a>
           ))}
         </nav>
+        {profile.resume && <a href={profile.resume} className="btn btn-dark btn-sm">Resume</a>}
       </div>
     </header>
   );
