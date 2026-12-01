@@ -1,12 +1,28 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { profile, cases, moreProjects, deployment, certs } from './data.js';
 import SplitFlapText from './components/SplitFlapText.jsx';
 import Magnet from './components/Magnet.jsx';
 import GlareHover from './components/GlareHover.jsx';
-import DotGrid from './components/DotGrid.jsx';
-import ClickSpark from './components/ClickSpark.jsx';
-import Noise from './components/Noise.jsx';
-import Crosshair from './components/Crosshair.jsx';
+// Decorative effects load after the page is shown, so they never slow the first paint.
+const DotGrid = lazy(() => import('./components/DotGrid.jsx'));
+const ClickSpark = lazy(() => import('./components/ClickSpark.jsx'));
+const Noise = lazy(() => import('./components/Noise.jsx'));
+const Crosshair = lazy(() => import('./components/Crosshair.jsx'));
+
+// True once the page has loaded and the browser is idle.
+function useAfterLoad() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 300));
+    const go = () => idle(() => setReady(true));
+    if (document.readyState === 'complete') go();
+    else window.addEventListener('load', go, { once: true });
+  }, []);
+  return ready;
+}
+
+// The dot grid and crosshair react to a mouse; on touch screens they'd only cost load time.
+const hasMouse = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 const isExternal = (url) => url.startsWith('http');
 
@@ -179,17 +195,22 @@ function SectionNum({ n }) {
   );
 }
 
-function Hero() {
+function Hero({ fx }) {
   const bandRef = useRef(null);
+  const pointerFx = fx && hasMouse();
   return (
     // full-width band so the dot grid and crosshair span the screen, not just the text column
     <section id="top" className="hero-band" ref={bandRef}>
-      <div className="hero-bg" aria-hidden="true">
-        <DotGrid dotSize={3} gap={24} baseColor="#d6d4cc" activeColor="#1f8a55" proximity={130}
-          strength={0.8} glow={0.2} fade={0.35} clickShock={false} />
-      </div>
-      {/* thin measuring-tool crosshair over the hero only; the normal pointer stays visible */}
-      <Crosshair containerRef={bandRef} color="#1f6b45" opacity={0.35} showCoordinates={false} smoothing={0.25} />
+      {pointerFx && (
+        <Suspense fallback={null}>
+          <div className="hero-bg" aria-hidden="true">
+            <DotGrid dotSize={3} gap={24} baseColor="#d6d4cc" activeColor="#1f8a55" proximity={130}
+              strength={0.8} glow={0.2} fade={0.35} clickShock={false} />
+          </div>
+          {/* thin measuring-tool crosshair over the hero only; the normal pointer stays visible */}
+          <Crosshair containerRef={bandRef} color="#1f6b45" opacity={0.35} showCoordinates={false} smoothing={0.25} />
+        </Suspense>
+      )}
       <div className="wrap hero">
       <div className="hero-meta">
         <span className="status"><span className="dot" aria-hidden="true" />{profile.openTo}</span>
@@ -441,14 +462,24 @@ function useReveal() {
 
 export default function App() {
   useReveal();
+  const fx = useAfterLoad();
+  // ClickSpark sits in its own click-through layer; page clicks are forwarded to it
+  const sparkRef = useRef(null);
+  useEffect(() => {
+    if (!fx) return;
+    const onDown = (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      sparkRef.current?.spark(e.clientX, e.clientY);
+    };
+    document.addEventListener('pointerdown', onDown);
+    return () => document.removeEventListener('pointerdown', onDown);
+  }, [fx]);
   return (
     <>
-      {/* small green sparks where you click, anywhere on the page */}
-      <ClickSpark sparkColor="#1f8a55" sparkSize={10} sparkRadius={18} sparkCount={8} duration={400}>
       <a href="#work" className="skip-link">Skip to content</a>
       <Header />
       <main>
-        <Hero />
+        <Hero fx={fx} />
         <Work />
         <Deployment />
         <About />
@@ -457,9 +488,15 @@ export default function App() {
       </main>
       <Footer />
       <BackToTop />
-      </ClickSpark>
-      {/* static print-like grain over everything; fps 0 = never animates */}
-      <Noise fixed opacity={0.05} fps={0} blendMode="multiply" zIndex={50} />
+      {fx && (
+        <Suspense fallback={null}>
+          {/* small green sparks where you click, anywhere on the page */}
+          <ClickSpark ref={sparkRef} sparkColor="#1f8a55" sparkSize={10} sparkRadius={18} sparkCount={8} duration={400}
+            style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 60 }} />
+          {/* static print-like grain over everything; fps 0 = never animates */}
+          <Noise fixed opacity={0.05} fps={0} blendMode="multiply" zIndex={50} />
+        </Suspense>
+      )}
     </>
   );
 }
