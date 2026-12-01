@@ -6,7 +6,6 @@ import GlareHover from './components/GlareHover.jsx';
 // Decorative effects load after the page is shown, so they never slow the first paint.
 const DotGrid = lazy(() => import('./components/DotGrid.jsx'));
 const ClickSpark = lazy(() => import('./components/ClickSpark.jsx'));
-const Noise = lazy(() => import('./components/Noise.jsx'));
 const Crosshair = lazy(() => import('./components/Crosshair.jsx'));
 
 // True once the page has loaded and the browser is idle.
@@ -493,8 +492,6 @@ export default function App() {
           {/* small green sparks where you click, anywhere on the page */}
           <ClickSpark ref={sparkRef} sparkColor="#1f8a55" sparkSize={10} sparkRadius={18} sparkCount={8} duration={400}
             style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 60 }} />
-          {/* static print-like grain over everything; fps 0 = never animates */}
-          <Noise fixed opacity={0.05} fps={0} blendMode="multiply" zIndex={50} />
         </Suspense>
       )}
     </>
