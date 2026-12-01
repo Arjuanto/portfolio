@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { profile, cases, moreProjects, deployment, certs } from './data.js';
 import SplitFlapText from './components/SplitFlapText.jsx';
 import Magnet from './components/Magnet.jsx';
+import GlareHover from './components/GlareHover.jsx';
 
 const isExternal = (url) => url.startsWith('http');
 
@@ -236,7 +237,10 @@ function CaseStudy({ c }) {
         // the screenshot opens the case's first link (the live site), so clicking the picture does what people expect
         c.links[0] ? (
           <ExtLink href={c.links[0].url} className="shot-link" label={`${c.title}: ${c.links[0].label}`}>
-            <Shot c={c} />
+            {/* one soft light sweep as the pointer enters, like glass over the screenshot */}
+            <GlareHover width="100%" borderRadius="0" glareOpacity={0.35} glareSize={40} rimGlint={false} className="shot-glare">
+              <Shot c={c} />
+            </GlareHover>
             <span className="shot-cta" aria-hidden="true">{c.links[0].label} ↗</span>
           </ExtLink>
         ) : (

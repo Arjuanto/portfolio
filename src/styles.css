@@ -223,3 +223,5 @@ section[id] { scroll-margin-top: var(--header-h, 72px); }.header-inner { display
 /* React Bits SplitFlapText inside the section numbers: keep the heading font and colour, size tiles to Space Grotesk digits */
 .num .split-flap-text { font-family: inherit; font-weight: inherit; letter-spacing: 0; vertical-align: baseline; }
 .num .split-flap-text__tile { width: 0.6em; height: 1em; border-radius: 0; }
+/* React Bits GlareHover around the screenshot: fill the frame, no border of its own */
+.shot-glare { display: block; border: 0; }
