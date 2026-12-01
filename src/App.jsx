@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { profile, cases, moreProjects, deployment, certs } from './data.js';
 import SplitFlapText from './components/SplitFlapText.jsx';
+import Magnet from './components/Magnet.jsx';
 
 const isExternal = (url) => url.startsWith('http');
 
@@ -190,8 +191,13 @@ function Hero() {
       </h1>
       <p className="hero-intro">{profile.intro}</p>
       <div className="hero-cta">
-        <a href="#work" className="btn btn-dark">See selected work</a>
-        <a href="#contact" className="btn btn-outline">Get in touch</a>
+        {/* the two main actions lean toward the pointer a few px (mouse only; off under reduced motion) */}
+        <Magnet padding={60} magnetStrength={6} maxOffset={6}>
+          <a href="#work" className="btn btn-dark">See selected work</a>
+        </Magnet>
+        <Magnet padding={60} magnetStrength={6} maxOffset={6}>
+          <a href="#contact" className="btn btn-outline">Get in touch</a>
+        </Magnet>
       </div>
     </section>
   );

@@ -17,6 +17,7 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 3
   - A clickable screenshot zooms slightly inside its frame and shows its link label ("Live site ↗"), so it reads as a link. On touch screens the label is always shown.
   - The nav's current-section bar slides from link to link.
   - Section numbers (01 to 05) flip once like a departure board when their section scrolls into view (React Bits SplitFlapText, minimal style, in the heading font and the block's own colour).
+  - The two hero buttons lean up to 6px toward a nearby mouse pointer (React Bits Magnet), so the main actions feel within reach. Mouse only, never touch.
   - Short color transitions on buttons. Nothing loops. All movement is off under `prefers-reduced-motion: reduce`; the nav bar still appears, just without moving.
 
 ## Palette
