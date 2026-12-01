@@ -3,6 +3,10 @@ import { profile, cases, moreProjects, deployment, certs } from './data.js';
 import SplitFlapText from './components/SplitFlapText.jsx';
 import Magnet from './components/Magnet.jsx';
 import GlareHover from './components/GlareHover.jsx';
+import DotGrid from './components/DotGrid.jsx';
+import ClickSpark from './components/ClickSpark.jsx';
+import Noise from './components/Noise.jsx';
+import Crosshair from './components/Crosshair.jsx';
 
 const isExternal = (url) => url.startsWith('http');
 
@@ -176,8 +180,17 @@ function SectionNum({ n }) {
 }
 
 function Hero() {
+  const bandRef = useRef(null);
   return (
-    <section id="top" className="wrap hero">
+    // full-width band so the dot grid and crosshair span the screen, not just the text column
+    <section id="top" className="hero-band" ref={bandRef}>
+      <div className="hero-bg" aria-hidden="true">
+        <DotGrid dotSize={3} gap={24} baseColor="#d6d4cc" activeColor="#1f8a55" proximity={130}
+          strength={0.8} glow={0.2} fade={0.35} clickShock={false} />
+      </div>
+      {/* thin measuring-tool crosshair over the hero only; the normal pointer stays visible */}
+      <Crosshair containerRef={bandRef} color="#1f6b45" opacity={0.35} showCoordinates={false} smoothing={0.25} />
+      <div className="wrap hero">
       <div className="hero-meta">
         <span className="status"><span className="dot" aria-hidden="true" />{profile.openTo}</span>
         <span className="muted">{profile.location}</span>
@@ -199,6 +212,7 @@ function Hero() {
         <Magnet padding={60} magnetStrength={6} maxOffset={6}>
           <a href="#contact" className="btn btn-outline">Get in touch</a>
         </Magnet>
+      </div>
       </div>
     </section>
   );
@@ -429,6 +443,8 @@ export default function App() {
   useReveal();
   return (
     <>
+      {/* small green sparks where you click, anywhere on the page */}
+      <ClickSpark sparkColor="#1f8a55" sparkSize={10} sparkRadius={18} sparkCount={8} duration={400}>
       <a href="#work" className="skip-link">Skip to content</a>
       <Header />
       <main>
@@ -441,6 +457,9 @@ export default function App() {
       </main>
       <Footer />
       <BackToTop />
+      </ClickSpark>
+      {/* static print-like grain over everything; fps 0 = never animates */}
+      <Noise fixed opacity={0.05} fps={0} blendMode="multiply" zIndex={50} />
     </>
   );
 }

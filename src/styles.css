@@ -225,3 +225,7 @@ section[id] { scroll-margin-top: var(--header-h, 72px); }.header-inner { display
 .num .split-flap-text__tile { width: 0.6em; height: 1em; border-radius: 0; }
 /* React Bits GlareHover around the screenshot: fill the frame, no border of its own */
 .shot-glare { display: block; border: 0; }
+
+/* Hero band: full-width layer for the React Bits DotGrid and Crosshair, kept behind the text */
+.hero-band { position: relative; isolation: isolate; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; z-index: -1; }
