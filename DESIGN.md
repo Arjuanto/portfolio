@@ -16,6 +16,7 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 3
   - Evidence blocks (case studies, deployment items) rise in once as they scroll into view.
   - A clickable screenshot zooms slightly inside its frame and shows its link label ("Live site ↗"), so it reads as a link. On touch screens the label is always shown.
   - The nav's current-section bar slides from link to link.
+  - Section numbers (01 to 05) flip once like a departure board when their section scrolls into view (React Bits SplitFlapText, minimal style, in the heading font and the block's own colour).
   - Short color transitions on buttons. Nothing loops. All movement is off under `prefers-reduced-motion: reduce`; the nav bar still appears, just without moving.
 
 ## Palette

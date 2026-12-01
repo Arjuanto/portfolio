@@ -219,3 +219,7 @@ section[id] { scroll-margin-top: var(--header-h, 72px); }.header-inner { display
   .reveal { opacity: 0; }
   .reveal.in { opacity: 1; animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) backwards; }
 }
+
+/* React Bits SplitFlapText inside the section numbers: keep the heading font and colour, size tiles to Space Grotesk digits */
+.num .split-flap-text { font-family: inherit; font-weight: inherit; letter-spacing: 0; vertical-align: baseline; }
+.num .split-flap-text__tile { width: 0.6em; height: 1em; border-radius: 0; }

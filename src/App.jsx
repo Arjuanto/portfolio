@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { profile, cases, moreProjects, deployment, certs } from './data.js';
+import SplitFlapText from './components/SplitFlapText.jsx';
 
 const isExternal = (url) => url.startsWith('http');
 
@@ -149,6 +150,29 @@ function Header() {
   );
 }
 
+// Section number that flips once, like a departure board, when its section scrolls into view.
+// Before that it renders the same tiles statically, so the layout doesn't shift. SplitFlapText skips the flip under reduced motion.
+function SectionNum({ n }) {
+  const ref = useRef(null);
+  const [play, setPlay] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { setPlay(true); io.disconnect(); }
+    }, { rootMargin: '0px 0px -15% 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <span className="num" ref={ref}>
+      <SplitFlapText key={play ? 'play' : 'still'} text={n} intro={play} loop={false} padTo={n.length}
+        charset="numeric" tileStyle="minimal" depth={0} gap={0} fontSize="1em" textColor="currentColor"
+        flipsPerChar={6} flipDuration={0.09} stagger={0.12} />
+    </span>
+  );
+}
+
 function Hero() {
   return (
     <section id="top" className="wrap hero">
@@ -223,7 +247,7 @@ function Work() {
   return (
     <section id="work" className="section">
       <div className="wrap">
-        <p className="label"><span className="num">01</span>Selected work</p>
+        <p className="label"><SectionNum n="01" />Selected work</p>
         <h2 className="h2 h2-gap">Selected projects, told as case studies.</h2>
         {cases.map((c) => <CaseStudy key={c.title} c={c} />)}
 
@@ -256,7 +280,7 @@ function Deployment() {
     <section id="deployment" className="deploy-section">
       <div className="wrap">
         <div className="panel">
-          <p className="label"><span className="num">02</span>Deployment</p>
+          <p className="label"><SectionNum n="02" />Deployment</p>
           <h2 className="h2-sm">I deploy what I build.</h2>
           <p className="panel-intro">
             Besides writing the apps, I set up and maintained the school’s Linux server (KVM VPS) during my internship, Mar–Jul 2026.
@@ -280,7 +304,7 @@ function About() {
     <section id="about" className="wrap section-plain">
       <div className="split">
         <div>
-          <p className="label"><span className="num">03</span>About</p>
+          <p className="label"><SectionNum n="03" />About</p>
           <h2 className="h2">Developer who also teaches.</h2>
         </div>
         <div className="about-text">
@@ -301,7 +325,7 @@ function Certifications() {
   return (
     <section id="certs" className="section">
       <div className="wrap">
-        <p className="label"><span className="num">04</span>Certifications</p>
+        <p className="label"><SectionNum n="04" />Certifications</p>
         <h2 className="h2">Verified coursework.</h2>
         <p className="section-intro">
           Dicoding Indonesia courses completed Aug–Nov 2026, alongside the ASAH program. Each one links to its official credential.
@@ -327,7 +351,7 @@ function Contact() {
   return (
     <section id="contact" className="section contact">
       <div className="wrap">
-        <p className="label"><span className="num">05</span>Contact</p>
+        <p className="label"><SectionNum n="05" />Contact</p>
         <h2 className="contact-title">Have a project or a role? Let’s talk.</h2>
         <a href={`mailto:${profile.email}`} className="email link">{profile.email}</a>
         <div className="link-row contact-links">
