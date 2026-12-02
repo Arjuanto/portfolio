@@ -28,8 +28,7 @@ function useSmoothScroll(ready) {
     let cancelled = false;
     import('lenis').then(({ default: Lenis }) => {
       if (cancelled) return;
-      // anchors: in-page links glide too, and Lenis honours each section's scroll-margin-top
-      lenis = new Lenis({ autoRaf: true, anchors: true });
+      lenis = new Lenis({ autoRaf: true });
     });
     return () => { cancelled = true; lenis?.destroy(); lenis = null; };
   }, [ready]);
@@ -44,14 +43,23 @@ function goToSection(hash) {
     else if (el) el.scrollIntoView();
     else window.scrollTo({ top: 0 });
     history.pushState(null, '', hash);
+    // move keyboard focus too, so Tab continues from the section (matters for the skip link)
+    if (el) { el.tabIndex = -1; el.focus({ preventScroll: true }); }
   }));
 }
-function onSectionLink(e, close) {
-  const a = e.target.closest('a[href^="#"]');
-  if (!a) return;
-  e.preventDefault();
-  close();
-  goToSection(a.getAttribute('href'));
+// One handler for every in-page link (nav, logo, hero buttons, skip link), so nothing else
+// starts a competing scroll. Links that handle themselves call preventDefault first.
+function useSectionLinks() {
+  useEffect(() => {
+    const onClick = (e) => {
+      const a = e.target.closest?.('a[href^="#"]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey) return;
+      e.preventDefault();
+      goToSection(a.getAttribute('href'));
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
 }
 
 // Theme: follows the system until the visitor picks one; the choice is saved and applied before paint (index.html).
@@ -217,7 +225,7 @@ function Header({ dark, onToggleTheme }) {
   return (
     <header className={`site-header${open ? ' is-open' : ''}`}>
       <div className="wrap header-inner">
-        <a href="#top" className="logo link" onClick={(e) => onSectionLink(e, () => setOpen(false))}>
+        <a href="#top" className="logo link" onClick={() => setOpen(false)}>
           {profile.shortName}<span className="accent">_</span>
         </a>
         {/* phones: the header names the section you're in, like a page marker in a printed report; tap for the contents */}
@@ -229,7 +237,7 @@ function Header({ dark, onToggleTheme }) {
           <span className="chev" aria-hidden="true" />
         </button>
         <nav id="main-nav" aria-label="Main" className="nav" ref={navRef}
-          onClick={(e) => onSectionLink(e, () => setOpen(false))}>
+          onClick={(e) => e.target.closest('a') && setOpen(false)}>
           {nav.map(([id, label], i) => (
             <a key={id} href={`#${id}`} className="link" aria-current={active === id ? 'true' : undefined}>
               <span className="nav-num" aria-hidden="true">0{i + 1}</span>{label}
@@ -566,6 +574,7 @@ export default function App() {
   const fx = useAfterLoad();
   const [dark, toggleTheme] = useTheme();
   useSmoothScroll(fx);
+  useSectionLinks();
   // ClickSpark sits in its own click-through layer; page clicks are forwarded to it
   const sparkRef = useRef(null);
   useEffect(() => {

@@ -19,6 +19,7 @@
   --block-deploy-text: #d3e6da;
   --block-contact: #141414;
   --block-contact-accent: #3fbf7f;
+  --glass-tint: rgba(246, 245, 241, 0.55);
   color-scheme: light;
   --sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --display: 'Space Grotesk', Inter, system-ui, sans-serif;
@@ -43,6 +44,7 @@
     --placeholder-line: #4a4b46;
     --block-deploy: #17432e;
     --block-contact: #1b1d1a;
+    --glass-tint: rgba(17, 18, 16, 0.5);
     color-scheme: dark;
   }
 }
@@ -63,6 +65,7 @@
   --placeholder-line: #4a4b46;
   --block-deploy: #17432e;
   --block-contact: #1b1d1a;
+  --glass-tint: rgba(17, 18, 16, 0.5);
   color-scheme: dark;
 }
 
@@ -85,6 +88,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 
 .skip-link { position: absolute; left: -9999px; top: 8px; background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 8px; z-index: 10; }
 .skip-link:focus { left: 16px; }
+/* sections get focus only to carry keyboard position after an in-page jump; no ring on a whole section */
+section[tabindex="-1"]:focus { outline: none; }
 
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
 .muted { color: var(--muted); }
@@ -96,8 +101,23 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 
 /* Header */
 /* sticky on a long page; solid paper background so text never shows through */
-.site-header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
-section[id] { scroll-margin-top: var(--header-h, 72px); }.header-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding-top: 10px; padding-bottom: 10px; }
+.site-header { position: sticky; top: 0; z-index: 5; }
+/* Lenis-style see-through header: a tinted, blurred layer behind the bar that fades out at the bottom,
+   so there is no hard edge between header and page */
+.site-header::before {
+  content: ''; position: absolute; inset: 0 0 -28px; z-index: -1; pointer-events: none;
+  background: var(--glass-tint);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header::before { background: var(--bg); }
+}
+/* open phone menu: solid, so the big links never sit on busy page content */
+.site-header.is-open::before { background: var(--bg); -webkit-mask-image: none; mask-image: none; inset: 0; }
+section[id] { scroll-margin-top: var(--header-h, 80px); }
+.header-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding-top: 10px; padding-bottom: 10px; }
+
 .logo { font-family: var(--display); font-weight: 700; font-size: 22px; text-decoration: none; }
 .nav { display: flex; flex-wrap: wrap; column-gap: 28px; margin-left: auto; font-size: 15px; font-weight: 500; }
 .nav a { text-decoration: none; }
