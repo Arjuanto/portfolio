@@ -19,8 +19,9 @@
   --block-deploy-text: #d3e6da;
   --block-contact: #141414;
   --block-contact-accent: #3fbf7f;
-  --glass-tint: rgba(246, 245, 241, 0.55);
-  --glass-tint-strong: rgba(246, 245, 241, 0.8);
+  /* tint behind the header text: dense enough that every nav colour keeps 4.5:1 over any section (checked) */
+  --glass-tint: rgba(246, 245, 241, 0.88);
+  --glass-tint-strong: rgba(246, 245, 241, 0.9);
   color-scheme: light;
   --sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --display: 'Space Grotesk', Inter, system-ui, sans-serif;
@@ -45,8 +46,8 @@
     --placeholder-line: #4a4b46;
     --block-deploy: #17432e;
     --block-contact: #1b1d1a;
-    --glass-tint: rgba(17, 18, 16, 0.5);
-    --glass-tint-strong: rgba(17, 18, 16, 0.78);
+    --glass-tint: rgba(17, 18, 16, 0.78);
+    --glass-tint-strong: rgba(17, 18, 16, 0.84);
     color-scheme: dark;
   }
 }
@@ -67,8 +68,8 @@
   --placeholder-line: #4a4b46;
   --block-deploy: #17432e;
   --block-contact: #1b1d1a;
-  --glass-tint: rgba(17, 18, 16, 0.5);
-  --glass-tint-strong: rgba(17, 18, 16, 0.78);
+  --glass-tint: rgba(17, 18, 16, 0.78);
+  --glass-tint-strong: rgba(17, 18, 16, 0.84);
   color-scheme: dark;
 }
 
@@ -98,7 +99,6 @@ section[tabindex="-1"]:focus { outline: none; }
 .muted { color: var(--muted); }
 .muted-strong { color: var(--muted); font-weight: 500; }
 .accent { color: var(--accent); }
-.accent-text { color: var(--accent-text); }
 .small { font-size: 14px; }
 .eyebrow { font-size: 13px; font-weight: 600; }
 
@@ -129,7 +129,7 @@ section[tabindex="-1"]:focus { outline: none; }
 }
 /* a denser tint so the menu words stay easy to read over whatever scrolls behind */
 .site-header.is-open .header-blur::before { background: var(--glass-tint-strong); }
-section[id] { scroll-margin-top: var(--header-h, 80px); }
+section[id] { scroll-margin-top: 80px; }
 .header-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding-top: 10px; padding-bottom: 10px; }
 
 .logo { font-family: var(--display); font-weight: 700; font-size: 22px; text-decoration: none; }
@@ -386,8 +386,6 @@ section[id] { scroll-margin-top: var(--header-h, 80px); }
 /* resting digits: plain text in boxes the same size as the flip tiles */
 .num-digits { display: inline-flex; }
 .num-digits span { width: 0.6em; height: 1em; display: flex; align-items: center; justify-content: center; }
-/* the split-flap hairline only while a digit is flipping; at rest the number is clean */
-.num .split-flap-text--minimal .split-flap-text__tile:not(.is-flipping) { -webkit-mask: none; mask: none; }
 /* React Bits GlareHover around the screenshot: fill the frame, no border of its own */
 .shot-glare { display: block; border: 0; }
 

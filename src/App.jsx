@@ -1,9 +1,10 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { profile, cases, moreProjects, deployment, certs } from './data.js';
-import SplitFlapText from './components/SplitFlapText.jsx';
-import Magnet from './components/Magnet.jsx';
-import GlareHover from './components/GlareHover.jsx';
-// Decorative effects load after the page is shown, so they never slow the first paint.
+// Decorative effects load separately from the main bundle, so they never slow the first paint.
+// Until one arrives its Suspense fallback shows the plain version (digits, image, button).
+const SplitFlapText = lazy(() => import('./components/SplitFlapText.jsx'));
+const Magnet = lazy(() => import('./components/Magnet.jsx'));
+const GlareHover = lazy(() => import('./components/GlareHover.jsx'));
 const DotGrid = lazy(() => import('./components/DotGrid.jsx'));
 const ClickSpark = lazy(() => import('./components/ClickSpark.jsx'));
 const Crosshair = lazy(() => import('./components/Crosshair.jsx'));
@@ -296,16 +297,25 @@ function SectionNum({ n }) {
     io.observe(el);
     return () => { io.disconnect(); clearTimeout(timer); };
   }, []);
+  const digits = <span className="num-digits">{n.split('').map((d, i) => <span key={i}>{d}</span>)}</span>;
   return (
     <span className="num" ref={ref}>
       {phase === 'flip' ? (
-        <SplitFlapText text={n} intro loop={false} padTo={n.length}
-          charset="numeric" tileStyle="minimal" depth={0} gap={0} fontSize="1em" textColor="currentColor"
-          flipsPerChar={6} flipDuration={0.09} stagger={0.12} />
-      ) : (
-        <span className="num-digits">{n.split('').map((d, i) => <span key={i}>{d}</span>)}</span>
-      )}
+        <Suspense fallback={digits}>
+          <SplitFlapText text={n} intro loop={false} padTo={n.length}
+            charset="numeric" tileStyle="minimal" depth={0} gap={0} fontSize="1em" textColor="currentColor"
+            flipsPerChar={6} flipDuration={0.09} stagger={0.12} />
+        </Suspense>
+      ) : digits}
     </span>
+  );
+}
+
+function LazyMagnet({ children }) {
+  return (
+    <Suspense fallback={children}>
+      <Magnet padding={60} magnetStrength={6} maxOffset={6}>{children}</Magnet>
+    </Suspense>
   );
 }
 
@@ -342,12 +352,8 @@ function Hero({ fx, dark }) {
       <p className="hero-intro">{profile.intro}</p>
       <div className="hero-cta">
         {/* the two main actions lean toward the pointer a few px (mouse only; off under reduced motion) */}
-        <Magnet padding={60} magnetStrength={6} maxOffset={6}>
-          <a href="#work" className="btn btn-dark">See selected work</a>
-        </Magnet>
-        <Magnet padding={60} magnetStrength={6} maxOffset={6}>
-          <a href="#contact" className="btn btn-outline">Get in touch</a>
-        </Magnet>
+        <LazyMagnet><a href="#work" className="btn btn-dark">See selected work</a></LazyMagnet>
+        <LazyMagnet><a href="#contact" className="btn btn-outline">Get in touch</a></LazyMagnet>
       </div>
       </div>
     </section>
@@ -402,9 +408,11 @@ function CaseStudy({ c }) {
           <ExtLink href={c.links[0].url} className="shot-link" label={`${c.title}: ${c.links[0].label}`}
             onPointerEnter={followPointer} onPointerMove={followPointer}>
             {/* one soft light sweep as the pointer enters, like glass over the screenshot */}
-            <GlareHover width="100%" borderRadius="0" glareOpacity={0.35} glareSize={40} rimGlint={false} className="shot-glare">
-              <Shot c={c} />
-            </GlareHover>
+            <Suspense fallback={<Shot c={c} />}>
+              <GlareHover width="100%" borderRadius="0" glareOpacity={0.35} glareSize={40} rimGlint={false} className="shot-glare">
+                <Shot c={c} />
+              </GlareHover>
+            </Suspense>
             <span className="shot-cta" aria-hidden="true">{c.links[0].label} ↗</span>
           </ExtLink>
         ) : (
