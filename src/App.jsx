@@ -362,6 +362,8 @@ function Shot({ c }) {
 }
 
 function CaseStudy({ c }) {
+  // when there's a screenshot, it already links to the first link (the live site), so that one isn't repeated as text
+  const textLinks = c.image ? c.links.slice(1) : c.links;
   return (
     <article className="case">
       <div>
@@ -374,9 +376,9 @@ function CaseStudy({ c }) {
           <dt>My role</dt><dd>{c.role}</dd>
           <dt>Outcome</dt><dd>{c.outcome}</dd>
         </dl>
-        {c.links.length > 0 && (
+        {textLinks.length > 0 && (
           <div className="link-row">
-            {c.links.map((l) => (
+            {textLinks.map((l) => (
               <ExtLink key={l.url} href={l.url} label={`${c.title}: ${l.label}`}>{l.label}</ExtLink>
             ))}
           </div>
