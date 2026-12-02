@@ -164,6 +164,10 @@ section[id] { scroll-margin-top: var(--header-h, 72px); }.header-inner { display
 .shot-link:hover .shot-cta, .shot-link:focus-visible .shot-cta { opacity: 1; }
 /* touch screens have no hover, so the label is always there */
 @media (hover: none) { .shot-cta { opacity: 1; } }
+/* with a mouse the label rides next to the pointer (position set in followPointer) */
+@media (hover: hover) and (pointer: fine) {
+  .shot-cta { left: 0; top: 0; bottom: auto; z-index: 3; pointer-events: none; white-space: nowrap; transform: translate3d(var(--cx, 16px), var(--cy, 16px), 0); }
+}
 .shot-placeholder { min-height: 340px; border-radius: 12px; background: var(--placeholder-bg); border: 1px dashed var(--placeholder-line); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 14px; }
 
 .more { border-top: 1px solid var(--line); padding-top: 48px; }
@@ -269,6 +273,7 @@ section[id] { scroll-margin-top: var(--header-h, 72px); }.header-inner { display
   .hero-title { animation-delay: 160ms; }
   .hero-intro { animation-delay: 320ms; }
   .hero-cta { animation-delay: 420ms; }
+  .shot-cta { transition: opacity 0.2s ease, transform 0.12s ease-out; }
   .shot-link .shot { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .shot-link:hover .shot { transform: scale(1.03); }
   .section-now { animation: tick 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }

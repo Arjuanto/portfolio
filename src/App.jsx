@@ -80,9 +80,10 @@ const hasMouse = () => window.matchMedia('(hover: hover) and (pointer: fine)').m
 
 const isExternal = (url) => url.startsWith('http');
 
-function ExtLink({ href, children, className = 'link', label }) {
+function ExtLink({ href, children, className = 'link', label, ...rest }) {
   return (
     <a
+      {...rest}
       href={href}
       className={className}
       aria-label={label}
@@ -295,6 +296,17 @@ function Hero({ fx, dark }) {
   );
 }
 
+// Moves the screenshot's link label next to the mouse pointer, kept inside the picture's edges.
+function followPointer(e) {
+  if (e.pointerType !== 'mouse') return;
+  const box = e.currentTarget.getBoundingClientRect();
+  const tag = e.currentTarget.querySelector('.shot-cta');
+  const x = Math.min(e.clientX - box.left + 14, box.width - tag.offsetWidth - 8);
+  const y = Math.min(e.clientY - box.top + 14, box.height - tag.offsetHeight - 8);
+  e.currentTarget.style.setProperty('--cx', `${Math.max(8, x)}px`);
+  e.currentTarget.style.setProperty('--cy', `${Math.max(8, y)}px`);
+}
+
 // sizes matches the layout: full width minus gutters on phones, about 660px in the desktop column
 function Shot({ c }) {
   return (
@@ -327,7 +339,8 @@ function CaseStudy({ c }) {
       {c.image ? (
         // the screenshot opens the case's first link (the live site), so clicking the picture does what people expect
         c.links[0] ? (
-          <ExtLink href={c.links[0].url} className="shot-link" label={`${c.title}: ${c.links[0].label}`}>
+          <ExtLink href={c.links[0].url} className="shot-link" label={`${c.title}: ${c.links[0].label}`}
+            onPointerEnter={followPointer} onPointerMove={followPointer}>
             {/* one soft light sweep as the pointer enters, like glass over the screenshot */}
             <GlareHover width="100%" borderRadius="0" glareOpacity={0.35} glareSize={40} rimGlint={false} className="shot-glare">
               <Shot c={c} />
