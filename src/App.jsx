@@ -264,24 +264,35 @@ function Header({ dark, onToggleTheme }) {
 }
 
 // Section number that flips once, like a departure board, when its section scrolls into view.
-// Before that it renders the same tiles statically, so the layout doesn't shift. SplitFlapText skips the flip under reduced motion.
+// The split-flap tiles exist only during the flip; before and after, the digits are plain text in
+// same-size boxes, so nothing shifts and no flap seam is left on the resting number.
+const FLIP_MS = 1400;
 function SectionNum({ n }) {
   const ref = useRef(null);
-  const [play, setPlay] = useState(false);
+  const [phase, setPhase] = useState('still'); // still -> flip -> done
   useEffect(() => {
     const el = ref.current;
     if (!el || !('IntersectionObserver' in window)) return;
+    if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    let timer = 0;
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { setPlay(true); io.disconnect(); }
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      setPhase('flip');
+      timer = setTimeout(() => setPhase('done'), FLIP_MS);
     }, { rootMargin: '0px 0px -15% 0px' });
     io.observe(el);
-    return () => io.disconnect();
+    return () => { io.disconnect(); clearTimeout(timer); };
   }, []);
   return (
     <span className="num" ref={ref}>
-      <SplitFlapText key={play ? 'play' : 'still'} text={n} intro={play} loop={false} padTo={n.length}
-        charset="numeric" tileStyle="minimal" depth={0} gap={0} fontSize="1em" textColor="currentColor"
-        flipsPerChar={6} flipDuration={0.09} stagger={0.12} />
+      {phase === 'flip' ? (
+        <SplitFlapText text={n} intro loop={false} padTo={n.length}
+          charset="numeric" tileStyle="minimal" depth={0} gap={0} fontSize="1em" textColor="currentColor"
+          flipsPerChar={6} flipDuration={0.09} stagger={0.12} />
+      ) : (
+        <span className="num-digits">{n.split('').map((d, i) => <span key={i}>{d}</span>)}</span>
+      )}
     </span>
   );
 }

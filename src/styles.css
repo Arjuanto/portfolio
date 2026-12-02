@@ -167,8 +167,10 @@ section[id] { scroll-margin-top: var(--header-h, 80px); }
 .h2 { margin-top: 12px; font-family: var(--display); font-size: 44px; letter-spacing: -0.01em; line-height: 1.1; }
 .h2-gap { margin-bottom: 64px; }
 /* identity motif: oversized section number, report-style */
-.label { display: flex; align-items: baseline; gap: 12px; font-size: 14px; font-weight: 600; color: var(--accent-text); }
-.num { font-family: var(--display); font-size: 56px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+/* small label sits on the big number's baseline: bottoms aligned, and the number's tile is pulled
+   down by the space under its digits so digit bottoms and the text baseline line up */
+.label { display: flex; align-items: flex-end; gap: 12px; font-size: 15px; font-weight: 600; line-height: 1.2; color: var(--accent-text); }
+.num { display: inline-flex; margin-bottom: -0.1em; font-family: var(--display); font-size: 56px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
 .section-intro { margin: 16px 0 48px; max-width: 680px; font-size: 18px; line-height: 1.6; color: var(--text-2); }
 
 /* Case studies */
@@ -329,6 +331,11 @@ section[id] { scroll-margin-top: var(--header-h, 80px); }
 /* React Bits SplitFlapText inside the section numbers: keep the heading font and colour, size tiles to Space Grotesk digits */
 .num .split-flap-text { font-family: inherit; font-weight: inherit; letter-spacing: 0; vertical-align: baseline; }
 .num .split-flap-text__tile { width: 0.6em; height: 1em; border-radius: 0; }
+/* resting digits: plain text in boxes the same size as the flip tiles */
+.num-digits { display: inline-flex; }
+.num-digits span { width: 0.6em; height: 1em; display: flex; align-items: center; justify-content: center; }
+/* the split-flap hairline only while a digit is flipping; at rest the number is clean */
+.num .split-flap-text--minimal .split-flap-text__tile:not(.is-flipping) { -webkit-mask: none; mask: none; }
 /* React Bits GlareHover around the screenshot: fill the frame, no border of its own */
 .shot-glare { display: block; border: 0; }
 
