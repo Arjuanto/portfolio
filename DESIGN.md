@@ -29,7 +29,9 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 3
   - Used as text: the headline phrase "running in production.", section numbers, links on hover.
   - Used once as a solid block: the Deployment section, because running servers is what sets this portfolio apart.
 - Ink `#141414` as a block only for the closing Contact section, so the page ends on the ask. Inside it the accent lightens to `#3fbf7f` for contrast.
-- Theme: light only. Reason: long-form reading of case studies and recruiters printing or screenshotting pages. The two solid blocks give the page its dark moments.
+- Theme: light and dark (dark added 2026-12-02 at Arjuanto's request). It follows the system setting until the visitor uses the header toggle; the choice is saved and applied before first paint, so there's no flash.
+  - Dark palette: background `#111210`, cards `#1a1b19`, text `#eceae3`, body copy `#c4c3bb`, accent text `#5ccf93`. Every text pair passes WCAG AA (lowest 5.7:1, muted text on cards).
+  - The solid blocks stay solid in dark: Deployment becomes deep green `#17432e`, Contact a lifted `#1b1d1a`; both keep cream text.
 
 ## Typography
 

@@ -9,9 +9,61 @@
   --line-2: #d6d4cc;
   --accent: #1f8a55;
   --accent-text: #1f6b45;
+  --text-2: #4a4a45;
+  --ink-hover: #2a2a28;
+  --placeholder-bg: #e9e7e0;
+  --placeholder-line: #bdbab0;
+  /* the two solid blocks keep cream text in both themes */
+  --paper: #f6f5f1;
+  --block-deploy: #1f6b45;
+  --block-deploy-text: #d3e6da;
+  --block-contact: #141414;
+  --block-contact-accent: #3fbf7f;
+  color-scheme: light;
   --sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --display: 'Space Grotesk', Inter, system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+/* Dark theme: follows the system unless the visitor picked one with the header toggle (data-theme) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111210;
+    --surface: #1a1b19;
+    --ink: #eceae3;
+    --text: #c4c3bb;
+    --text-2: #b8b7ae;
+    --muted: #a09f97;
+    --muted-2: #96958c;
+    --line: #2a2b28;
+    --line-2: #3a3b37;
+    --accent: #3fbf7f;
+    --accent-text: #5ccf93;
+    --ink-hover: #d4d2ca;
+    --placeholder-bg: #1d1e1c;
+    --placeholder-line: #4a4b46;
+    --block-deploy: #17432e;
+    --block-contact: #1b1d1a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111210;
+  --surface: #1a1b19;
+  --ink: #eceae3;
+  --text: #c4c3bb;
+  --text-2: #b8b7ae;
+  --muted: #a09f97;
+  --muted-2: #96958c;
+  --line: #2a2b28;
+  --line-2: #3a3b37;
+  --accent: #3fbf7f;
+  --accent-text: #5ccf93;
+  --ink-hover: #d4d2ca;
+  --placeholder-bg: #1d1e1c;
+  --placeholder-line: #4a4b46;
+  --block-deploy: #17432e;
+  --block-contact: #1b1d1a;
+  color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -57,6 +109,10 @@ section[id] { scroll-margin-top: var(--header-h, 72px); }.header-inner { display
 .nav a[aria-current] { color: var(--accent-text); }
 .nav-bar { position: absolute; left: 0; bottom: 6px; height: 2px; width: var(--w, 0); transform: translateX(var(--x, 0)); background: var(--accent-text); pointer-events: none; }
 .btn-sm { min-height: 44px; padding: 0 18px; font-size: 14px; }
+/* theme toggle: icon button, 44px target; hover adds a border, not just colour */
+.theme-btn { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line-2); border-radius: 8px; background: none; color: var(--ink); cursor: pointer; }
+.theme-btn:hover { border-color: var(--ink); }
+.theme-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Hero */
 .hero { padding-top: 88px; padding-bottom: 104px; }
@@ -67,11 +123,11 @@ section[id] { scroll-margin-top: var(--header-h, 72px); }.header-inner { display
 .hero-title { margin-top: 16px; max-width: 1120px; font-family: var(--display); font-weight: 700; font-size: clamp(44px, 7.4vw, 104px); line-height: 0.98; letter-spacing: -0.03em; }
 /* the one phrase that carries the pitch gets the accent */
 .hl { color: var(--accent-text); }
-.hero-intro { margin-top: 28px; max-width: 680px; font-size: 20px; line-height: 1.6; color: #4a4a45; }
+.hero-intro { margin-top: 28px; max-width: 680px; font-size: 20px; line-height: 1.6; color: var(--text-2); }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 8px; text-decoration: none; font-weight: 500; transition: background-color 0.15s ease, color 0.15s ease; }
 .btn-dark { background: var(--ink); color: var(--bg); }
-.btn-dark:hover { background: #2a2a28; color: var(--bg); }
+.btn-dark:hover { background: var(--ink-hover); color: var(--bg); }
 .btn-outline { border: 1px solid var(--ink); }
 .btn-outline:hover { background: var(--ink); color: var(--bg); }
 /* phone-only header parts: section marker and reading progress */
@@ -85,7 +141,7 @@ section[id] { scroll-margin-top: var(--header-h, 72px); }.header-inner { display
 /* identity motif: oversized section number, report-style */
 .label { display: flex; align-items: baseline; gap: 12px; font-size: 14px; font-weight: 600; color: var(--accent-text); }
 .num { font-family: var(--display); font-size: 56px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
-.section-intro { margin: 16px 0 48px; max-width: 680px; font-size: 18px; line-height: 1.6; color: #4a4a45; }
+.section-intro { margin: 16px 0 48px; max-width: 680px; font-size: 18px; line-height: 1.6; color: var(--text-2); }
 
 /* Case studies */
 .case { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; padding: 48px 0; border-top: 1px solid var(--line); }
@@ -108,11 +164,11 @@ section[id] { scroll-margin-top: var(--header-h, 72px); }.header-inner { display
 .shot-link:hover .shot-cta, .shot-link:focus-visible .shot-cta { opacity: 1; }
 /* touch screens have no hover, so the label is always there */
 @media (hover: none) { .shot-cta { opacity: 1; } }
-.shot-placeholder { min-height: 340px; border-radius: 12px; background: #e9e7e0; border: 1px dashed #bdbab0; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 14px; }
+.shot-placeholder { min-height: 340px; border-radius: 12px; background: var(--placeholder-bg); border: 1px dashed var(--placeholder-line); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 14px; }
 
 .more { border-top: 1px solid var(--line); padding-top: 48px; }
 .more-title { font-family: var(--display); font-size: 26px; }
-.more-sub { margin: 8px 0 28px; font-size: 16px; color: #4a4a45; }
+.more-sub { margin: 8px 0 28px; font-size: 16px; color: var(--text-2); }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .card { border: 1px solid var(--line); border-radius: 12px; padding: 24px; background: var(--surface); display: flex; flex-direction: column; gap: 10px; }
 .card .tags { margin-top: 4px; }
@@ -122,14 +178,14 @@ section[id] { scroll-margin-top: var(--header-h, 72px); }.header-inner { display
 
 /* Deployment */
 /* the accent used once as a solid block: server work is what sets this portfolio apart */
-.deploy-section { background: var(--accent-text); color: var(--bg); padding: 96px 0; }
-.deploy-section .label { color: var(--bg); }
+.deploy-section { background: var(--block-deploy); color: var(--paper); padding: 96px 0; }
+.deploy-section .label { color: var(--paper); }
 .h2-sm { margin: 16px 0 16px; font-family: var(--display); font-size: 44px; letter-spacing: -0.01em; line-height: 1.1; }
-.panel-intro { max-width: 720px; margin-bottom: 40px; font-size: 18px; line-height: 1.6; color: #d3e6da; }
+.panel-intro { max-width: 720px; margin-bottom: 40px; font-size: 18px; line-height: 1.6; color: var(--block-deploy-text); }
 .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-.deploy-item { border-top: 2px solid var(--bg); padding-top: 16px; }
+.deploy-item { border-top: 2px solid var(--paper); padding-top: 16px; }
 .deploy-tag { font-family: var(--mono); font-size: 13px; font-weight: 600; }
-.deploy-body { margin-top: 8px; font-size: 15px; line-height: 1.55; color: #d3e6da; }
+.deploy-body { margin-top: 8px; font-size: 15px; line-height: 1.55; color: var(--block-deploy-text); }
 
 /* About */
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; }
@@ -146,10 +202,10 @@ section[id] { scroll-margin-top: var(--header-h, 72px); }.header-inner { display
 
 /* Contact */
 /* dark closing block so the page ends on the ask */
-.contact { background: var(--ink); color: var(--bg); border-top: 0; }
-.contact .label, .contact .email { color: #3fbf7f; }
-.contact a { color: var(--bg); }
-.contact a:hover { color: #3fbf7f; }
+.contact { background: var(--block-contact); color: var(--paper); border-top: 0; }
+.contact .label, .contact .email { color: var(--block-contact-accent); }
+.contact a { color: var(--paper); }
+.contact a:hover { color: var(--block-contact-accent); }
 .site-footer { padding-bottom: 64px; }
 .contact-title { margin-top: 16px; max-width: 800px; font-family: var(--display); font-size: 56px; letter-spacing: -0.02em; line-height: 1.05; }
 .email { margin-top: 20px; font-size: 22px; font-weight: 500; color: var(--accent-text); }

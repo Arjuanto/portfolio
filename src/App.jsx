@@ -35,6 +35,46 @@ function useSmoothScroll(ready) {
   }, [ready]);
 }
 
+// Theme: follows the system until the visitor picks one; the choice is saved and applied before paint (index.html).
+const systemDark = () => window.matchMedia('(prefers-color-scheme: dark)').matches;
+const currentDark = () => {
+  const t = document.documentElement.dataset.theme;
+  return t ? t === 'dark' : systemDark();
+};
+function useTheme() {
+  const [dark, setDark] = useState(currentDark);
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = () => setDark(currentDark());
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+  const toggle = () => {
+    const next = !dark;
+    document.documentElement.dataset.theme = next ? 'dark' : 'light';
+    try { localStorage.setItem('theme', next ? 'dark' : 'light'); } catch { /* private mode: choice lasts this visit */ }
+    setDark(next);
+  };
+  return [dark, toggle];
+}
+
+function ThemeToggle({ dark, onToggle }) {
+  return (
+    <button type="button" className="theme-btn" aria-label="Dark mode" aria-pressed={dark} onClick={onToggle}>
+      {dark ? (
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+          <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
+        </svg>
+      )}
+    </button>
+  );
+}
+
 // The dot grid and crosshair react to a mouse; on touch screens they'd only cost load time.
 const hasMouse = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -139,7 +179,7 @@ function useReadProgress() {
   return ref;
 }
 
-function Header() {
+function Header({ dark, onToggleTheme }) {
   const active = useActiveSection();
   const navRef = useRef(null);
   const bar = useNavBar(navRef, active);
@@ -177,6 +217,7 @@ function Header() {
           ))}
           <span className="nav-bar" aria-hidden="true" style={{ '--x': `${bar.x}px`, '--w': `${bar.w}px` }} />
         </nav>
+        <ThemeToggle dark={dark} onToggle={onToggleTheme} />
         {profile.resume && <a href={profile.resume} className="btn btn-dark btn-sm">Resume</a>}
       </div>
       <div className="read-progress" aria-hidden="true" ref={progressRef}>
@@ -209,7 +250,7 @@ function SectionNum({ n }) {
   );
 }
 
-function Hero({ fx }) {
+function Hero({ fx, dark }) {
   const bandRef = useRef(null);
   const pointerFx = fx && hasMouse();
   return (
@@ -218,11 +259,12 @@ function Hero({ fx }) {
       {pointerFx && (
         <Suspense fallback={null}>
           <div className="hero-bg" aria-hidden="true">
-            <DotGrid dotSize={3} gap={24} baseColor="#d6d4cc" activeColor="#1f8a55" proximity={130}
+            {/* key: the effects read their colours once, so remount them when the theme changes */}
+            <DotGrid key={dark ? 'dark' : 'light'} dotSize={3} gap={24} baseColor={dark ? '#34352f' : '#d6d4cc'} activeColor={dark ? '#3fbf7f' : '#1f8a55'} proximity={130}
               strength={0.8} glow={0.2} fade={0.35} clickShock={false} />
           </div>
           {/* thin measuring-tool crosshair over the hero only; the normal pointer stays visible */}
-          <Crosshair containerRef={bandRef} color="#1f6b45" opacity={0.35} showCoordinates={false} smoothing={0.25} />
+          <Crosshair key={dark ? 'dark' : 'light'} containerRef={bandRef} color={dark ? '#5ccf93' : '#1f6b45'} opacity={0.35} showCoordinates={false} smoothing={0.25} />
         </Suspense>
       )}
       <div className="wrap hero">
@@ -477,6 +519,7 @@ function useReveal() {
 export default function App() {
   useReveal();
   const fx = useAfterLoad();
+  const [dark, toggleTheme] = useTheme();
   useSmoothScroll(fx);
   // ClickSpark sits in its own click-through layer; page clicks are forwarded to it
   const sparkRef = useRef(null);
@@ -492,9 +535,9 @@ export default function App() {
   return (
     <>
       <a href="#work" className="skip-link">Skip to content</a>
-      <Header />
+      <Header dark={dark} onToggleTheme={toggleTheme} />
       <main>
-        <Hero fx={fx} />
+        <Hero fx={fx} dark={dark} />
         <Work />
         <Deployment />
         <About />

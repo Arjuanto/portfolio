@@ -17,6 +17,8 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Arjuanto, full-stack developer: I build web apps, and keep them running in production." />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- apply a saved theme before first paint so dark mode never flashes light -->
+    <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
