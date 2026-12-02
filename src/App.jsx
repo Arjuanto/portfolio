@@ -85,9 +85,10 @@ function useTheme() {
   return [dark, toggle];
 }
 
-function ThemeToggle({ dark, onToggle }) {
+// `inMenu`: the copy inside the phone menu panel, shown as a labelled row instead of an icon button
+function ThemeToggle({ dark, onToggle, inMenu = false }) {
   return (
-    <button type="button" className="theme-btn" aria-label="Dark mode" aria-pressed={dark} onClick={onToggle}>
+    <button type="button" className={inMenu ? 'theme-btn theme-row' : 'theme-btn theme-bar'} aria-label="Dark mode" aria-pressed={dark} onClick={onToggle}>
       {dark ? (
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
           <circle cx="12" cy="12" r="4" />
@@ -98,6 +99,7 @@ function ThemeToggle({ dark, onToggle }) {
           <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
         </svg>
       )}
+      {inMenu && <><span>Dark mode</span><span className="theme-state" aria-hidden="true">{dark ? 'On' : 'Off'}</span></>}
     </button>
   );
 }
@@ -131,11 +133,12 @@ function Tags({ items }) {
   );
 }
 
+// [id, label, short label for the phone section marker on very narrow screens]
 const nav = [
   ['work', 'Work'],
-  ['deployment', 'Deployment'],
+  ['deployment', 'Deployment', 'Deploy'],
   ['about', 'About'],
-  ['certs', 'Certifications'],
+  ['certs', 'Certifications', 'Certs'],
   ['contact', 'Contact'],
 ];
 
@@ -222,6 +225,7 @@ function Header({ dark, onToggleTheme }) {
   const progressRef = useReadProgress();
   const idx = nav.findIndex(([id]) => id === active);
   const current = idx >= 0 ? nav[idx][1] : 'Contents';
+  const currentShort = (idx >= 0 && nav[idx][2]) || current;
   return (
     <header className={`site-header${open ? ' is-open' : ''}`}>
       <div className="header-blur" aria-hidden="true"><span /><span /><span /><span /></div>
@@ -233,7 +237,8 @@ function Header({ dark, onToggleTheme }) {
         <button type="button" className="section-btn" aria-expanded={open} aria-controls="main-nav"
           aria-label={`Sections, now reading: ${current}`} onClick={() => setOpen((o) => !o)}>
           <span key={current} className="section-now">
-            {idx >= 0 && <span className="nav-num">0{idx + 1}</span>}{current}
+            {idx >= 0 && <span className="nav-num">0{idx + 1}</span>}
+            <span className="label-full">{current}</span><span className="label-short">{currentShort}</span>
           </span>
           <span className="chev" aria-hidden="true" />
         </button>
@@ -245,6 +250,8 @@ function Header({ dark, onToggleTheme }) {
             </a>
           ))}
           <span className="nav-bar" aria-hidden="true" style={{ '--x': `${bar.x}px`, '--w': `${bar.w}px` }} />
+          {/* phones: the theme switch lives in the menu, which leaves the header room for the section name */}
+          <ThemeToggle dark={dark} onToggle={onToggleTheme} inMenu />
         </nav>
         <ThemeToggle dark={dark} onToggle={onToggleTheme} />
         {profile.resume && <a href={profile.resume} className="btn btn-dark btn-sm">Resume</a>}
