@@ -131,7 +131,18 @@ section[id] { scroll-margin-top: var(--header-h, 80px); }
 /* same green numbers as the section headings, so the nav reads as the report's table of contents */
 /* number sized to its word, fixed width so the words line up in the phone menu */
 .nav-num { display: inline-block; min-width: 1.9em; font-family: var(--display); font-size: 0.78em; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent-text); }
-.nav a:hover, .logo:hover, .btn:hover { text-decoration: underline; text-underline-offset: 4px; }
+.btn:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* nav and logo hover: an underline that slides in from the left and leaves to the right.
+   It's a background line just under the text: anchored right at rest, left on hover, so it grows
+   left-to-right and shrinks away rightwards. */
+.nav a, .logo {
+  background: linear-gradient(currentColor, currentColor) no-repeat;
+  background-size: 0 1.5px;
+  background-position: right 0 top calc(50% + 0.66em);
+}
+.nav a:hover, .nav a:focus-visible, .logo:hover, .logo:focus-visible { text-decoration: none; background-size: 100% 1.5px; background-position: left 0 top calc(50% + 0.66em); }
+/* the current section already has its own marker */
+.nav a[aria-current] { background-size: 0 1.5px; }
 .nav { position: relative; }
 /* current section: accent color plus a bar under the link (moved by JS), so it isn't marked by color alone */
 .nav a[aria-current] { color: var(--accent-text); }
@@ -325,6 +336,7 @@ section[id] { scroll-margin-top: var(--header-h, 80px); }
   .shot-link:hover .shot { transform: scale(1.03); }
   .section-now { animation: tick 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .chev { transition: transform 0.2s ease, margin-top 0.2s ease; }
+  .nav a, .logo { transition: background-size 0.35s cubic-bezier(0.65, 0, 0.35, 1); }
   .nav-bar { transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .reveal { opacity: 0; }
   .reveal.in { opacity: 1; animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) backwards; }
