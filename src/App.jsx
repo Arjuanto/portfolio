@@ -230,6 +230,7 @@ function useReadProgress() {
 }
 
 function Header({ dark, onToggleTheme }) {
+  const hydrated = useHydrated();
   const active = useActiveSection();
   const navRef = useRef(null);
   const bar = useNavBar(navRef, active);
@@ -247,7 +248,9 @@ function Header({ dark, onToggleTheme }) {
   const currentShort = (idx >= 0 && nav[idx][2]) || current;
   return (
     <header className={`site-header${open ? ' is-open' : ''}`}>
-      <div className="header-blur" aria-hidden="true"><span /><span /><span /><span /></div>
+      {/* added after hydration: at the top of the page nothing is behind the header yet, and leaving the
+          four blur layers out of the first paint makes the page show sooner on slow phones */}
+      {hydrated && <div className="header-blur" aria-hidden="true"><span /><span /><span /><span /></div>}
       <div className="wrap header-inner">
         <a href="#top" className="logo link" onClick={() => setOpen(false)}>
           {profile.shortName}<span className="accent">_</span>

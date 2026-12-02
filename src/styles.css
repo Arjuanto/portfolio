@@ -23,9 +23,9 @@
   --glass-tint: rgba(246, 245, 241, 0.88);
   --glass-tint-strong: rgba(246, 245, 241, 0.9);
   color-scheme: light;
-  --sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --display: 'Space Grotesk', Inter, system-ui, sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: 'Space Grotesk Variable', 'Space Grotesk', Inter, system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 /* Dark theme: follows the system unless the visitor picked one with the header toggle (data-theme) */
 @media (prefers-color-scheme: dark) {
