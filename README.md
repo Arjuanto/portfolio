@@ -21,6 +21,10 @@ All text, projects, links and certificates live in `src/data.js`. A link set to 
 - **Screenshots:** put images in `public/` and set `image: '/file-name.jpg'`, `imageWidth`, `imageHeight` (the file's pixel size, so the layout doesn't shift while it loads) and an `imageAlt` description. Optionally add `imageSrcSet` with smaller WebP copies (see Portal Guru) so phones download less.
 - **Link preview image:** `public/og.png` (1200×630) is what LinkedIn, WhatsApp and others show when the URL is shared. Re-capture it if the hero text changes.
 
+## Build
+
+`npm run build` builds the site, then prerenders it: `src/entry-server.jsx` renders the page to HTML and `scripts/prerender.mjs` writes it into `dist/index.html`, so text shows before any JavaScript runs. The browser then hydrates that HTML (`src/main.jsx`). Code that touches `window` or `document` must stay inside effects or event handlers, or the prerender step fails.
+
 ## Deploy
 
 Hosted on Vercel, connected to this repo. Every push to `main` redeploys the site.

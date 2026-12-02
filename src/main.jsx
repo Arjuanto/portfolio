@@ -4,7 +4,9 @@ import App from './App.jsx';
 import 'lenis/dist/lenis.css';
 import './styles.css';
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+// the HTML is prerendered at build time (scripts/prerender.mjs); hydrate attaches React to it
+ReactDOM.hydrateRoot(
+  document.getElementById('root'),
   <React.StrictMode>
     <App />
   </React.StrictMode>

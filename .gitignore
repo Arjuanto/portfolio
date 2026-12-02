@@ -5,3 +5,4 @@ dist
 # local tooling and internal notes
 .claude/
 anti-slop/
+dist-ssr

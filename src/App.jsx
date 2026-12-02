@@ -82,8 +82,11 @@ const currentDark = () => {
   return t ? t === 'dark' : systemDark();
 };
 function useTheme() {
-  const [dark, setDark] = useState(currentDark);
+  // starts false on the server and in the first client render (so hydration matches), then syncs;
+  // the page colours themselves are already right from the inline script in index.html
+  const [dark, setDark] = useState(false);
   useEffect(() => {
+    setDark(currentDark());
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const onChange = () => setDark(currentDark());
     mq.addEventListener('change', onChange);
@@ -119,6 +122,9 @@ function ThemeToggle({ dark, onToggle, inMenu = false }) {
 
 // The dot grid and crosshair react to a mouse; on touch screens they'd only cost load time.
 const hasMouse = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+// layout effects only exist in the browser; on the server (prerender) fall back to useEffect, which never runs there
+const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 const isExternal = (url) => url.startsWith('http');
 
@@ -178,7 +184,7 @@ function useActiveSection() {
 // Places the bar under the current nav link; CSS animates the move. Re-measured when fonts load or the window resizes.
 function useNavBar(navRef, active) {
   const [bar, setBar] = useState({ x: 0, w: 0 });
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     const measure = () => {
       const link = navRef.current?.querySelector(`a[href="#${active}"]`);
       setBar(link ? { x: link.offsetLeft, w: link.offsetWidth } : { x: 0, w: 0 });
@@ -311,7 +317,17 @@ function SectionNum({ n }) {
   );
 }
 
+// true only after hydration. Lazy effects mount from then on, so the prerendered HTML and the first
+// client render both show the plain version and nothing suspends during hydration (React error #419).
+function useHydrated() {
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
+  return hydrated;
+}
+
 function LazyMagnet({ children }) {
+  const hydrated = useHydrated();
+  if (!hydrated) return children;
   return (
     <Suspense fallback={children}>
       <Magnet padding={60} magnetStrength={6} maxOffset={6}>{children}</Magnet>
@@ -380,6 +396,7 @@ function Shot({ c }) {
 }
 
 function CaseStudy({ c }) {
+  const hydrated = useHydrated();
   // when there's a screenshot, it already links to the first link (the live site), so that one isn't repeated as text
   const textLinks = c.image ? c.links.slice(1) : c.links;
   return (
@@ -408,11 +425,13 @@ function CaseStudy({ c }) {
           <ExtLink href={c.links[0].url} className="shot-link" label={`${c.title}: ${c.links[0].label}`}
             onPointerEnter={followPointer} onPointerMove={followPointer}>
             {/* one soft light sweep as the pointer enters, like glass over the screenshot */}
-            <Suspense fallback={<Shot c={c} />}>
-              <GlareHover width="100%" borderRadius="0" glareOpacity={0.35} glareSize={40} rimGlint={false} className="shot-glare">
-                <Shot c={c} />
-              </GlareHover>
-            </Suspense>
+            {hydrated ? (
+              <Suspense fallback={<Shot c={c} />}>
+                <GlareHover width="100%" borderRadius="0" glareOpacity={0.35} glareSize={40} rimGlint={false} className="shot-glare">
+                  <Shot c={c} />
+                </GlareHover>
+              </Suspense>
+            ) : <Shot c={c} />}
             <span className="shot-cta" aria-hidden="true">{c.links[0].label} ↗</span>
           </ExtLink>
         ) : (
