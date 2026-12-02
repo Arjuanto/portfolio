@@ -1,6 +1,6 @@
 # Arjuanto · Portfolio
 
-Personal portfolio site, live at https://arjuanto.vercel.app. React 18 + Vite, plus Lenis for smooth scrolling. Some effects are React Bits components copied into `src/components/` (see the license file there).
+Personal portfolio site, live at https://arjuanto.vercel.app. React 18 + Vite, plus Lenis for smooth scrolling and self-hosted Fontsource fonts (Inter, Space Grotesk, JetBrains Mono). Some effects are React Bits components copied into `src/components/` (see the license file there).
 Design direction and the reason behind each visual choice: [DESIGN.md](DESIGN.md).
 
 ## Run locally

@@ -35,6 +35,8 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 3
 
 ## Typography
 
+All three faces are self-hosted from Fontsource variable packages (OFL), not loaded from Google Fonts: the third-party stylesheet was blocking the first paint on slow phones.
+
 - Space Grotesk (headings, logo, section numbers): technical shapes that still feel human, matching "developer who also teaches". The hero headline scales up to 104px to make the pitch the focal point.
 - Inter (body): readability of dense case-study text at 15-20px.
 - JetBrains Mono: only for names of real tools (stack tags, deployment tool labels), so code-like type marks literal technology, never decoration.
