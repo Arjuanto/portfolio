@@ -109,9 +109,6 @@ section[id] { scroll-margin-top: var(--header-h, 72px); }.header-inner { display
 .nav a[aria-current] { color: var(--accent-text); }
 .nav-bar { position: absolute; left: 0; bottom: 6px; height: 2px; width: var(--w, 0); transform: translateX(var(--x, 0)); background: var(--accent-text); pointer-events: none; }
 .btn-sm { min-height: 44px; padding: 0 18px; font-size: 14px; }
-/* icon-only buttons in the header: square 44px target */
-.btn.icon-btn, .btn-sm.icon-btn { width: 44px; height: 44px; min-height: 44px; padding: 0; justify-content: center; }
-.btn.icon-btn:hover { outline: 2px solid var(--ink); outline-offset: 2px; }
 /* theme toggle: icon button, 44px target; hover adds a border, not just colour */
 .theme-btn { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line-2); border-radius: 8px; background: none; color: var(--ink); cursor: pointer; }
 .theme-btn:hover { border-color: var(--ink); }
