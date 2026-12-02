@@ -34,10 +34,22 @@ function useSmoothScroll(ready) {
   }, [ready]);
 }
 
-// In-page navigation through Lenis. Runs two frames after the click so a closing menu panel has
-// already changed the layout; otherwise the target is measured too low and the scroll overshoots.
+// In-page navigation through Lenis. The phone menu collapses with an animation, and while it does the
+// header (which takes up space in the page) is still shrinking, so wait until its height stops changing;
+// measuring earlier puts the target too low and the scroll overshoots.
+function afterHeaderSettles(cb) {
+  const header = document.querySelector('.site-header');
+  let last = -1, stable = 0, frames = 0;
+  const tick = () => {
+    const h = header ? header.offsetHeight : 0;
+    stable = h === last ? stable + 1 : 0;
+    last = h;
+    if (stable >= 2 || ++frames > 60) cb(); else requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
 function goToSection(hash) {
-  requestAnimationFrame(() => requestAnimationFrame(() => {
+  afterHeaderSettles(() => {
     const el = hash === '#top' ? null : document.querySelector(hash);
     if (lenis) lenis.scrollTo(el ?? 0); // Lenis honours each section's scroll-margin-top
     else if (el) el.scrollIntoView();
@@ -45,7 +57,7 @@ function goToSection(hash) {
     history.pushState(null, '', hash);
     // move keyboard focus too, so Tab continues from the section (matters for the skip link)
     if (el) { el.tabIndex = -1; el.focus({ preventScroll: true }); }
-  }));
+  });
 }
 // One handler for every in-page link (nav, logo, hero buttons, skip link), so nothing else
 // starts a competing scroll. Links that handle themselves call preventDefault first.
