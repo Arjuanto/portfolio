@@ -217,6 +217,8 @@ section[id] { scroll-margin-top: var(--header-h, 72px); }.header-inner { display
 /* icon links: 48px targets; hover changes colour and the border, so it isn't colour alone */
 .icon-link { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 1px solid rgba(246, 245, 241, 0.28); border-radius: 10px; }
 .contact .icon-link:hover { border-color: var(--block-contact-accent); }
+.contact-links { align-items: center; }
+.resume-link { margin-left: 8px; font-weight: 500; }
 .footer { padding-top: 24px; font-size: 13px; color: var(--muted-2); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 
 /* Back to top: cream ring keeps it visible over the dark contact block */

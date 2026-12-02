@@ -468,7 +468,7 @@ function Contact() {
         <p className="label"><SectionNum n="05" />Contact</p>
         <h2 className="contact-title">Have a project or a role? Let’s talk.</h2>
         <a href={`mailto:${profile.email}`} className="email link">{profile.email}</a>
-        {/* icon-only links: the name is in aria-label for screen readers and in title as a hover tooltip */}
+        {/* GitHub and LinkedIn as icons (name in aria-label and title); the resume stays a text link */}
         <div className="link-row contact-links">
           {profile.github && (
             <ExtLink href={profile.github} className="icon-link" label="GitHub" title="GitHub">
@@ -484,14 +484,7 @@ function Contact() {
               </svg>
             </ExtLink>
           )}
-          {profile.resume && (
-            <ExtLink href={profile.resume} className="icon-link" label="Resume (PDF)" title="Resume (PDF)">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                <path d="M14 2v6h6M8 13h8M8 17h5" />
-              </svg>
-            </ExtLink>
-          )}
+          {profile.resume && <ExtLink href={profile.resume} className="link resume-link">Resume (PDF)</ExtLink>}
         </div>
       </div>
     </section>
