@@ -19,6 +19,7 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 3
   - Section numbers (01 to 05) flip once like a departure board when their section scrolls into view (React Bits SplitFlapText, minimal style, in the heading font and the block's own colour).
   - The two hero buttons lean up to 6px toward a nearby mouse pointer (React Bits Magnet), so the main actions feel within reach. Mouse only, never touch.
   - Added on 2026-12-02 at Arjuanto's request (React Bits): a faint dot grid behind the hero whose dots near the pointer turn green (DotGrid); a thin green crosshair over the hero like a measuring tool, with the normal pointer kept (Crosshair); and small green sparks where you click (ClickSpark). A static paper grain (Noise) was tried and removed the same day.
+  - Smooth, eased scrolling for mouse wheel, trackpad and in-page links (Lenis, added 2026-12-02). Touch keeps native scrolling; off under reduced motion.
   - Short color transitions on buttons. Nothing loops. All movement is off under `prefers-reduced-motion: reduce`; the nav bar still appears, just without moving.
 
 ## Palette

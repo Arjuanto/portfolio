@@ -20,6 +20,21 @@ function useAfterLoad() {
   return ready;
 }
 
+// Lenis smooth scrolling (wheel and trackpad; touch keeps native scroll). Loaded after the page, skipped under reduced motion.
+let lenis = null;
+function useSmoothScroll(ready) {
+  useEffect(() => {
+    if (!ready || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    let cancelled = false;
+    import('lenis').then(({ default: Lenis }) => {
+      if (cancelled) return;
+      // anchors: in-page links glide too, and Lenis honours each section's scroll-margin-top
+      lenis = new Lenis({ autoRaf: true, anchors: true });
+    });
+    return () => { cancelled = true; lenis?.destroy(); lenis = null; };
+  }, [ready]);
+}
+
 // The dot grid and crosshair react to a mouse; on touch screens they'd only cost load time.
 const hasMouse = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -432,7 +447,7 @@ function BackToTop() {
   return (
     // scroll to 0 so the header shows too; html's scroll-behavior already respects reduced motion
     <a href="#top" className="to-top" aria-label="Back to top" hidden={!show}
-      onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0 }); }}>
+      onClick={(e) => { e.preventDefault(); lenis ? lenis.scrollTo(0) : window.scrollTo({ top: 0 }); }}>
       <span aria-hidden="true">↑</span>
     </a>
   );
@@ -462,6 +477,7 @@ function useReveal() {
 export default function App() {
   useReveal();
   const fx = useAfterLoad();
+  useSmoothScroll(fx);
   // ClickSpark sits in its own click-through layer; page clicks are forwarded to it
   const sparkRef = useRef(null);
   useEffect(() => {

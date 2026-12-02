@@ -17,6 +17,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* Lenis animates the scroll itself; native smooth scrolling on top of it would fight it */
+html.lenis { scroll-behavior: auto; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
 img { max-width: 100%; }
 p, h1, h2, h3, h4, dl, dd, ul { margin: 0; }
