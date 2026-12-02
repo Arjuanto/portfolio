@@ -246,7 +246,7 @@ function Header({ dark, onToggleTheme }) {
           onClick={(e) => e.target.closest('a') && setOpen(false)}>
           {nav.map(([id, label], i) => (
             <a key={id} href={`#${id}`} className="link" aria-current={active === id ? 'true' : undefined}>
-              <span className="nav-num" aria-hidden="true">0{i + 1}</span><span className="nav-word">{label}</span>
+              <span className="nav-num" aria-hidden="true"><span className="nav-digits">0{i + 1}</span></span><span className="nav-word">{label}</span>
             </a>
           ))}
           <span className="nav-bar" aria-hidden="true" style={{ '--x': `${bar.x}px`, '--w': `${bar.w}px` }} />
