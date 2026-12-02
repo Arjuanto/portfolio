@@ -126,9 +126,11 @@ section[id] { scroll-margin-top: var(--header-h, 80px); }
 
 .logo { font-family: var(--display); font-weight: 700; font-size: 22px; text-decoration: none; }
 .nav { display: flex; flex-wrap: wrap; column-gap: 28px; margin-left: auto; font-size: 15px; font-weight: 500; }
-.nav a { text-decoration: none; }
+/* plain inline text (not flex) so the number and the word share one baseline; line-height keeps the 44px target */
+.nav a { display: inline-block; line-height: 44px; text-decoration: none; white-space: nowrap; }
 /* same green numbers as the section headings, so the nav reads as the report's table of contents */
-.nav-num { margin-right: 6px; font-family: var(--display); font-size: 12px; font-weight: 700; color: var(--accent-text); }
+/* number sized to its word, fixed width so the words line up in the phone menu */
+.nav-num { display: inline-block; min-width: 1.9em; font-family: var(--display); font-size: 0.78em; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent-text); }
 .nav a:hover, .logo:hover, .btn:hover { text-decoration: underline; text-underline-offset: 4px; }
 .nav { position: relative; }
 /* current section: accent color plus a bar under the link (moved by JS), so it isn't marked by color alone */
@@ -282,7 +284,7 @@ section[id] { scroll-margin-top: var(--header-h, 80px); }
   .read-progress span::after { content: ''; display: block; height: 100%; background: var(--accent-text); transform: scaleX(var(--p, 0)); transform-origin: left; }
   .nav { display: none; order: 3; flex-basis: 100%; flex-direction: column; margin-left: 0; padding: 8px 0 12px; font-size: 18px; }
   .site-header.is-open .nav { display: flex; }
-  .nav a { min-height: 52px; border-top: 1px solid var(--line); }
+  .nav a { display: block; line-height: 52px; border-top: 1px solid var(--line); }
   /* the sliding bar needs a row; in the panel the current link gets a thick underline instead */
   .nav-bar { display: none; }
   .nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
