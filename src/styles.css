@@ -102,19 +102,25 @@ section[tabindex="-1"]:focus { outline: none; }
 /* Header */
 /* sticky on a long page; solid paper background so text never shows through */
 .site-header { position: sticky; top: 0; z-index: 5; }
-/* Lenis-style see-through header: a tinted, blurred layer behind the bar that fades out at the bottom,
-   so there is no hard edge between header and page */
-.site-header::before {
-  content: ''; position: absolute; inset: 0 0 -28px; z-index: -1; pointer-events: none;
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent);
+/* See-through header (Lenis-site style) with a progressive blur: four stacked backdrop blurs
+   (1, 3, 6, 12px), each fading out a little higher, so the blur eases off smoothly into the page
+   instead of ending on one gradient edge. The tint fades the same way. */
+.header-blur { position: absolute; inset: 0 0 -48px; z-index: -1; pointer-events: none; }
+.header-blur::before, .header-blur span { position: absolute; inset: 0; }
+.header-blur::before {
+  content: ''; background: var(--glass-tint);
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent); mask-image: linear-gradient(to bottom, #000 45%, transparent);
 }
+.header-blur span:nth-child(1) { -webkit-backdrop-filter: blur(1px); backdrop-filter: blur(1px); -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 100%); mask-image: linear-gradient(to bottom, #000 60%, transparent 100%); }
+.header-blur span:nth-child(2) { -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 85%); mask-image: linear-gradient(to bottom, #000 50%, transparent 85%); }
+.header-blur span:nth-child(3) { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 70%); mask-image: linear-gradient(to bottom, #000 40%, transparent 70%); }
+.header-blur span:nth-child(4) { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 55%); mask-image: linear-gradient(to bottom, #000 30%, transparent 55%); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .site-header::before { background: var(--bg); }
+  .header-blur::before { background: var(--bg); }
 }
 /* open phone menu: solid, so the big links never sit on busy page content */
-.site-header.is-open::before { background: var(--bg); -webkit-mask-image: none; mask-image: none; inset: 0; }
+.site-header.is-open .header-blur { bottom: 0; }
+.site-header.is-open .header-blur::before { background: var(--bg); -webkit-mask-image: none; mask-image: none; }
 section[id] { scroll-margin-top: var(--header-h, 80px); }
 .header-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding-top: 10px; padding-bottom: 10px; }
 
@@ -263,7 +269,8 @@ section[id] { scroll-margin-top: var(--header-h, 80px); }
   .chev { width: 7px; height: 7px; flex: none; margin-top: -4px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
   .section-btn[aria-expanded="true"] .chev { margin-top: 4px; transform: rotate(-135deg); }
   /* five hairline segments under the header, one per section, filling as you read */
-  .read-progress { display: flex; gap: 3px; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; }
+  /* reading progress runs along the very top edge of the screen */
+  .read-progress { display: flex; gap: 3px; position: absolute; left: 0; right: 0; top: 0; height: 3px; }
   .read-progress span { flex: 1; background: var(--line); }
   .read-progress span::after { content: ''; display: block; height: 100%; background: var(--accent-text); transform: scaleX(var(--p, 0)); transform-origin: left; }
   .nav { display: none; order: 3; flex-basis: 100%; flex-direction: column; margin-left: 0; padding: 8px 0 12px; font-size: 18px; }

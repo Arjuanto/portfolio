@@ -224,6 +224,7 @@ function Header({ dark, onToggleTheme }) {
   const current = idx >= 0 ? nav[idx][1] : 'Contents';
   return (
     <header className={`site-header${open ? ' is-open' : ''}`}>
+      <div className="header-blur" aria-hidden="true"><span /><span /><span /><span /></div>
       <div className="wrap header-inner">
         <a href="#top" className="logo link" onClick={() => setOpen(false)}>
           {profile.shortName}<span className="accent">_</span>
