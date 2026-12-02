@@ -135,12 +135,16 @@ section[id] { scroll-margin-top: var(--header-h, 80px); }
 /* nav and logo hover: an underline that slides in from the left and leaves to the right.
    It's a background line just under the text: anchored right at rest, left on hover, so it grows
    left-to-right and shrinks away rightwards. */
-.nav a, .logo {
+.nav-word, .logo {
   background: linear-gradient(currentColor, currentColor) no-repeat;
   background-size: 0 1.5px;
-  background-position: right 0 top calc(50% + 0.66em);
+  background-position: right 0 bottom 0;
 }
-.nav a:hover, .nav a:focus-visible, .logo:hover, .logo:focus-visible { text-decoration: none; background-size: 100% 1.5px; background-position: left 0 top calc(50% + 0.66em); }
+/* in the menu the line is drawn on the word itself, so it is exactly as long as the word (not the number) */
+.nav-word { padding-bottom: 2px; }
+.logo { background-position: right 0 top calc(50% + 0.66em); }
+.nav a:hover .nav-word, .nav a:focus-visible .nav-word { background-size: 100% 1.5px; background-position: left 0 bottom 0; }
+.logo:hover, .logo:focus-visible { text-decoration: none; background-size: 100% 1.5px; background-position: left 0 top calc(50% + 0.66em); }
 /* content links (case/project links, Verify, email, resume): the resting underline stays so they read as
    links; on hover it slides away to the right while a thicker one slides in from the left */
 .link-row a.link, .cert a.link, a.email {
@@ -153,7 +157,7 @@ section[id] { scroll-margin-top: var(--header-h, 80px); }
 .link-row a.link:hover, .cert a.link:hover, a.email:hover,
 .link-row a.link:focus-visible, .cert a.link:focus-visible, a.email:focus-visible { background-size: 0 1px, 100% 2px; }
 /* the current section already has its own marker */
-.nav a[aria-current] { background-size: 0 1.5px; }
+.nav a[aria-current] .nav-word { background-size: 0 1.5px; }
 .nav { position: relative; }
 /* current section: accent color plus a bar under the link (moved by JS), so it isn't marked by color alone */
 .nav a[aria-current] { color: var(--accent-text); }
@@ -347,7 +351,7 @@ section[id] { scroll-margin-top: var(--header-h, 80px); }
   .shot-link:hover .shot { transform: scale(1.03); }
   .section-now { animation: tick 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .chev { transition: transform 0.2s ease, margin-top 0.2s ease; }
-  .nav a, .logo { transition: background-size 0.35s cubic-bezier(0.65, 0, 0.35, 1); }
+  .nav-word, .logo { transition: background-size 0.35s cubic-bezier(0.65, 0, 0.35, 1); }
   .link-row a.link, .cert a.link, a.email { transition: background-size 0.4s cubic-bezier(0.65, 0, 0.35, 1), color 0.2s ease; }
   .nav-bar { transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .reveal { opacity: 0; }
