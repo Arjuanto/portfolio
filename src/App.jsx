@@ -219,7 +219,14 @@ function Header({ dark, onToggleTheme }) {
           <span className="nav-bar" aria-hidden="true" style={{ '--x': `${bar.x}px`, '--w': `${bar.w}px` }} />
         </nav>
         <ThemeToggle dark={dark} onToggle={onToggleTheme} />
-        {profile.resume && <a href={profile.resume} className="btn btn-dark btn-sm">Resume</a>}
+        {profile.resume && (
+          <a href={profile.resume} className="btn btn-dark btn-sm icon-btn" aria-label="Resume (PDF)" title="Resume (PDF)">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <path d="M14 2v6h6M8 13h8M8 17h5" />
+            </svg>
+          </a>
+        )}
       </div>
       <div className="read-progress" aria-hidden="true" ref={progressRef}>
         {nav.map(([id]) => <span key={id} />)}
