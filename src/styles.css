@@ -213,7 +213,10 @@ section[id] { scroll-margin-top: var(--header-h, 72px); }.header-inner { display
 .site-footer { padding-bottom: 64px; }
 .contact-title { margin-top: 16px; max-width: 800px; font-family: var(--display); font-size: 56px; letter-spacing: -0.02em; line-height: 1.05; }
 .email { margin-top: 20px; font-size: 22px; font-weight: 500; color: var(--accent-text); }
-.contact-links { margin-top: 28px; column-gap: 28px; font-size: 15px; font-weight: 400; }
+.contact-links { margin-top: 28px; column-gap: 12px; font-size: 15px; font-weight: 400; }
+/* icon links: 48px targets; hover changes colour and the border, so it isn't colour alone */
+.icon-link { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 1px solid rgba(246, 245, 241, 0.28); border-radius: 10px; }
+.contact .icon-link:hover { border-color: var(--block-contact-accent); }
 .footer { padding-top: 24px; font-size: 13px; color: var(--muted-2); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 
 /* Back to top: cream ring keeps it visible over the dark contact block */
