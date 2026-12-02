@@ -35,6 +35,25 @@ function useSmoothScroll(ready) {
   }, [ready]);
 }
 
+// In-page navigation through Lenis. Runs two frames after the click so a closing menu panel has
+// already changed the layout; otherwise the target is measured too low and the scroll overshoots.
+function goToSection(hash) {
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const el = hash === '#top' ? null : document.querySelector(hash);
+    if (lenis) lenis.scrollTo(el ?? 0); // Lenis honours each section's scroll-margin-top
+    else if (el) el.scrollIntoView();
+    else window.scrollTo({ top: 0 });
+    history.pushState(null, '', hash);
+  }));
+}
+function onSectionLink(e, close) {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  e.preventDefault();
+  close();
+  goToSection(a.getAttribute('href'));
+}
+
 // Theme: follows the system until the visitor picks one; the choice is saved and applied before paint (index.html).
 const systemDark = () => window.matchMedia('(prefers-color-scheme: dark)').matches;
 const currentDark = () => {
@@ -198,7 +217,7 @@ function Header({ dark, onToggleTheme }) {
   return (
     <header className={`site-header${open ? ' is-open' : ''}`}>
       <div className="wrap header-inner">
-        <a href="#top" className="logo link" onClick={() => setOpen(false)}>
+        <a href="#top" className="logo link" onClick={(e) => onSectionLink(e, () => setOpen(false))}>
           {profile.shortName}<span className="accent">_</span>
         </a>
         {/* phones: the header names the section you're in, like a page marker in a printed report; tap for the contents */}
@@ -210,7 +229,7 @@ function Header({ dark, onToggleTheme }) {
           <span className="chev" aria-hidden="true" />
         </button>
         <nav id="main-nav" aria-label="Main" className="nav" ref={navRef}
-          onClick={(e) => e.target.closest('a') && setOpen(false)}>
+          onClick={(e) => onSectionLink(e, () => setOpen(false))}>
           {nav.map(([id, label], i) => (
             <a key={id} href={`#${id}`} className="link" aria-current={active === id ? 'true' : undefined}>
               <span className="nav-num" aria-hidden="true">0{i + 1}</span>{label}
