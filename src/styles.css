@@ -239,7 +239,6 @@ section[id] { scroll-margin-top: 80px; }
 .more { border-top: 1px solid var(--line); padding-top: 48px; }
 .more-title { font-family: var(--display); font-size: 26px; }
 .more-sub { margin: 8px 0 28px; font-size: 16px; color: var(--text-2); }
-.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .card { border: 1px solid var(--line); border-radius: 12px; padding: 24px; background: var(--surface); display: flex; flex-direction: column; gap: 10px; }
 .card .tags { margin-top: 4px; }
 .card-title { font-family: var(--display); font-size: 21px; }
@@ -329,7 +328,7 @@ section[id] { scroll-margin-top: 80px; }
   .num { font-size: 44px; }
   .case:nth-of-type(even) > :first-child { order: 0; }
   .contact-title { font-size: 40px; }
-  .case, .case:nth-of-type(even), .split, .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .case, .case:nth-of-type(even), .split, .grid-2, .grid-4 { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .section, .deploy-section { padding: 72px 0; }
 }
 

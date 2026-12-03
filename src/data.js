@@ -55,6 +55,16 @@ export const cases = [
 
 export const moreProjects = [
   {
+    meta: 'Windows · Python · v1.0.0',
+    title: 'transcrip-live',
+    body: 'Real-time Indonesian transcription that runs on your own laptop: YouTube Live, or a Meet, Zoom or Discord call with separate labels for you and the other participants. Skips your voice while you are muted, and can send audio to Groq with automatic fallback to the local model.',
+    stack: ['Python', 'faster-whisper', 'Groq API'],
+    links: [
+      { label: 'Source', url: 'https://github.com/Arjuanto/transcrip-live' },
+      { label: 'Download (Windows)', url: 'https://github.com/Arjuanto/transcrip-live/releases/latest' },
+    ],
+  },
+  {
     meta: 'Android · Flutter · v1.0.0',
     title: 'Nyawit',
     body: 'Palm-oil plantation records: blocks, harvests, expenses and a profit dashboard, with PDF reports, CSV export and scheduled backups. Works fully offline.',

@@ -457,8 +457,9 @@ function Work() {
 
         <div className="more">
           <h3 className="more-title">More projects</h3>
-          <p className="more-sub">Mobile apps I built on my own, with releases you can install.</p>
-          <div className="grid-3">
+          <p className="more-sub">Apps I built on my own, with releases you can install.</p>
+          {/* four cards: two per row, so none is left alone on a row */}
+          <div className="grid-2">
             {moreProjects.map((m) => (
               <div key={m.title} className="card">
                 <p className="eyebrow muted">{m.meta}</p>
