@@ -16,7 +16,7 @@ Open the URL Vite prints (usually http://localhost:5173).
 
 All text, projects, links and certificates live in `src/data.js`. A link set to `''` is hidden, so there are no dead links.
 
-- **Resume:** the CV is `public/Arjuanto.pdf`, linked from `profile.resume`. Replace the file to update it.
+- **Resume:** the CV is `public/Arjuanto.pdf`, linked from `profile.resume`. Its source is `cv/cv.html`: edit that, then run `npm run cv` to print the PDF (uses Chrome or Edge; set `CHROME_PATH` if it isn't found).
 - **Kebaya demo:** once the capstone is deployed, add `{ label: 'Live demo', url: '...' }` to its `links`.
 - **Screenshots:** put images in `public/` and set `image: '/file-name.jpg'`, `imageWidth`, `imageHeight` (the file's pixel size, so the layout doesn't shift while it loads) and an `imageAlt` description. Optionally add `imageSrcSet` with smaller WebP copies (see Portal Guru) so phones download less.
 - **Link preview image:** `public/og.png` (1200×630) is what LinkedIn, WhatsApp and others show when the URL is shared. Re-capture it if the hero text changes.

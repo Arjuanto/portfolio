@@ -1,0 +1,100 @@
+<!doctype html>
+<!-- Source of public/Arjuanto.pdf. Edit this file, then run `npm run cv` to print the PDF. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Arjuanto</title>
+<!-- same self-hosted fonts as the portfolio site -->
+<link rel="stylesheet" href="../node_modules/@fontsource-variable/inter/index.css" />
+<link rel="stylesheet" href="../node_modules/@fontsource-variable/space-grotesk/index.css" />
+<style>
+  @page { size: letter; margin: 46pt 54pt 44pt; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 400 11pt/1.42 'Inter Variable', Inter, sans-serif; color: #1f1d1c; }
+  h1, h2, h3 { font-family: 'Space Grotesk Variable', 'Space Grotesk', sans-serif; font-weight: 700; margin: 0; color: #141414; }
+  h1 { font-size: 24pt; letter-spacing: -0.01em; }
+  h2 { font-size: 15pt; margin: 16pt 0 6pt; break-after: avoid; }
+  h3 { font-size: 12.5pt; font-weight: 600; margin: 11pt 0 2pt; break-after: avoid; }
+  p { margin: 0; }
+  a { color: #256abe; text-decoration: underline; text-underline-offset: 2pt; }
+  .role { margin-top: 4pt; font-weight: 600; }
+  .role span { font-weight: 400; }
+  .contact { margin-top: 6pt; }
+  .meta { margin-bottom: 4pt; }
+  ul { margin: 0; padding-left: 22pt; }
+  li { margin: 2pt 0; break-inside: avoid; }
+  .project-name { font-weight: 600; }
+  .skills strong, .edu strong { font-weight: 600; }
+  .certs li { margin: 1pt 0; }
+</style>
+</head>
+<body>
+  <h1>Arjuanto</h1>
+  <p class="role">Full-stack Developer <span>· Bangka, Indonesia (WIB, UTC+7) · Open to remote work</span></p>
+  <p class="contact">
+    <a href="mailto:arjuantoo@gmail.com">arjuantoo@gmail.com</a> ·
+    <a href="https://github.com/Arjuanto">GitHub</a> ·
+    <a href="https://www.linkedin.com/in/arjuanto-0715b02a4/">LinkedIn</a> ·
+    Portfolio: <a href="https://arjuanto.vercel.app">arjuanto.vercel.app</a>
+  </p>
+
+  <h2>Summary</h2>
+  <p>Full-stack developer who builds web apps end to end and deploys them. Built and ran Laravel apps for a state high school on a Linux VPS, and currently leads a 6-person capstone team as backend owner (Express, PostgreSQL). Informatics student, GPA 3.72.</p>
+
+  <h2>Experience</h2>
+  <h3>Capstone Team Lead &amp; Backend Developer — ASAH 2026 (Dicoding, supported by GoTo)</h3>
+  <p class="meta">Nov 2026 – present · AI Full-Stack Developer path · Kebaya rental booking platform</p>
+  <ul>
+    <li>Lead a 6-person team (full-stack, data science, ML); set up the monorepo, Git branch/PR workflow and check-ins three times a week.</li>
+    <li>Wrote the API contract and built the Express 5 REST API: JWT admin auth with bcrypt, Joi validation, rate-limited login, integration with a FastAPI model service.</li>
+    <li>Designed the PostgreSQL schema; double bookings are rejected by the database itself via an exclusion constraint on rental periods.</li>
+    <li>Covered the API with integration tests against a real database (node:test).</li>
+  </ul>
+
+  <h3>Full-stack Developer &amp; Server Administrator (Internship) — MAN 1 Bangka</h3>
+  <p class="meta">Mar 2026 – Jul 2026 · Bangka, Indonesia</p>
+  <ul>
+    <li>Built Portal Guru from scratch (Laravel): a platform for teachers to store, manage and share teaching materials, with question banks, auto-graded quizzes, AI-assisted essay scoring with teacher review and real-time notifications (Reverb). Live with 42 teacher accounts.</li>
+    <li>Deployed and maintained six Laravel apps on a KVM VPS: Nginx, Supervisor, Let’s Encrypt (Certbot), UFW and Fail2ban, MariaDB administered over SSH tunnels.</li>
+    <li>Taught Python programming to high school students.</li>
+  </ul>
+
+  <h2>Projects</h2>
+  <ul>
+    <li><a class="project-name" href="https://github.com/Arjuanto/transcrip-live">transcrip-live</a> (Python, faster-whisper) · Real-time Indonesian transcription that runs on your own laptop, for YouTube Live and Meet, Zoom or Discord calls, with separate labels for you and other participants and mute detection. v1.0.0 released as a <a href="https://github.com/Arjuanto/transcrip-live/releases/latest">Windows exe</a>.</li>
+    <li><a class="project-name" href="https://github.com/Arjuanto/nyawit">Nyawit</a> (Flutter, SQLite) · Android app for palm-oil plantation records: blocks, harvests, expenses and a profit dashboard, with PDF reports, CSV export and scheduled backups. Fully offline; v1.0.0 released as APK.</li>
+    <li><a class="project-name" href="https://github.com/Arjuanto/financial_tracker">Finance Tracker</a> (Flutter, SQLite, fl_chart) · Offline-first income and expense tracker with category budgets, charts, CSV export and backup. <a href="https://financial-tracker-tau-henna.vercel.app/">Live demo</a>.</li>
+    <li><a class="project-name" href="https://github.com/Arjuanto/pulih">Pulih</a> (Flutter, in progress) · INDONERIS 2026 entry for reporting, mapping and monitoring post-mining land.</li>
+  </ul>
+
+  <h2>Skills</h2>
+  <ul class="skills">
+    <li><strong>Backend:</strong> Laravel (PHP 8.3), Node.js + Express, REST API design, JWT auth, Laravel Reverb (WebSockets)</li>
+    <li><strong>Frontend &amp; mobile:</strong> Blade, React (coursework), Flutter / Dart</li>
+    <li><strong>Databases:</strong> MariaDB / MySQL, PostgreSQL, SQLite</li>
+    <li><strong>Testing:</strong> PHPUnit, node:test integration tests</li>
+    <li><strong>Deployment &amp; ops:</strong> Linux VPS, Nginx, Supervisor, Certbot, UFW, Fail2ban</li>
+    <li><strong>Tools:</strong> Git, GitHub (PR reviews, branch protection)</li>
+    <li><strong>Languages:</strong> Indonesian (native), English (intermediate)</li>
+  </ul>
+
+  <h2>Education</h2>
+  <p class="edu"><strong>ISB Atma Luhur (Institut Sains dan Bisnis Atma Luhur)</strong> · Bachelor of Informatics (Teknik Informatika)</p>
+  <p>2023 – 2027 · GPA 3.72 / 4.00</p>
+
+  <h2>Certifications</h2>
+  <p>Dicoding Indonesia, Aug – Nov 2026, each verifiable online:</p>
+  <ul class="certs">
+    <li><a href="https://www.dicoding.com/certificates/RVZKMWL7NXD5">Belajar Back-End Pemula dengan JavaScript</a> · Nov 2026</li>
+    <li><a href="https://www.dicoding.com/certificates/53XEMQ139PRN">Belajar Fundamental Aplikasi Web dengan React</a> · Oct 2026</li>
+    <li><a href="https://www.dicoding.com/certificates/JMZVLDY5OXN9">Belajar Membuat Aplikasi Web dengan React</a> · Oct 2026</li>
+    <li><a href="https://www.dicoding.com/certificates/53XEM41G9PRN">Belajar Membuat Front-End Web untuk Pemula</a> · Sep 2026</li>
+    <li><a href="https://www.dicoding.com/certificates/MRZMVQWELZYQ">Belajar Dasar Pemrograman JavaScript</a> · Sep 2026</li>
+    <li><a href="https://www.dicoding.com/certificates/JMZVLGL0JXN9">Belajar Dasar Pemrograman Web</a> · Sep 2026</li>
+    <li><a href="https://www.dicoding.com/certificates/ERZR74MEMZYV">Belajar Dasar AI</a> · Aug 2026</li>
+    <li><a href="https://www.dicoding.com/certificates/JMZVLMLOOXN9">Belajar Dasar Git dengan GitHub</a> · Aug 2026</li>
+    <li><a href="https://www.dicoding.com/certificates/KEXLME66RZG2">Pengenalan ke Logika Pemrograman</a> · Aug 2026</li>
+    <li><a href="https://www.dicoding.com/certificates/RVZKM9QDEXD5">Memulai Dasar Pemrograman untuk Menjadi Pengembang Software</a> · Aug 2026</li>
+  </ul>
+</body>
+</html>
