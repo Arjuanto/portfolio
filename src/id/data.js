@@ -6,7 +6,7 @@ export const profil = {
   namaPendek: 'ArJ',
   peran: 'Jasa website',
   // boleh ditulis 08..., +62..., atau pakai spasi dan strip
-  nomorWa: '085378160249',
+  nomorWa: '085122199224',
   email: 'arjuantoo@gmail.com',
   status: 'Menerima pesanan website untuk Ramadan',
   lokasi: 'Pangkalpinang dan Bangka',
