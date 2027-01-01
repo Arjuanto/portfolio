@@ -87,6 +87,7 @@ export const paket = [
     nama: 'Landing page',
     isi: 'Satu halaman berisi info usaha, produk atau layanan, lokasi, dan tombol WhatsApp.',
     cocok: 'Promo Ramadan, produk baru, atau usaha yang belum punya website',
+    domain: 'Domain .biz.id dan hosting tahun pertama',
     promo: 'Promo 3 client pertama',
     harga: 'Rp750 ribu',
     catatan: 'Setelah promo, sampai Rp1,5 juta sesuai isi',
@@ -95,6 +96,7 @@ export const paket = [
     nama: 'Website profil',
     isi: 'Beberapa halaman: profil usaha, layanan, galeri, dan kontak.',
     cocok: 'Usaha jasa, kantor, atau lembaga yang ingin mudah dicek calon pelanggan',
+    domain: 'Domain .biz.id dan hosting tahun pertama',
     harga: 'Rp1,5 sampai 3 juta',
     catatan: 'Tergantung jumlah halaman',
   },
@@ -105,6 +107,13 @@ export const paket = [
     harga: 'Mulai Rp4 juta',
     catatan: 'Tergantung fitur yang dibutuhkan',
   },
+];
+
+// Biaya .biz.id dicek 1 Januari 2027 di rumahweb.com/domain-murah (Rp60 ribu per tahun). Cek ulang kalau sudah lama.
+export const ketentuan = [
+  'Semua paket: DP 50%, revisi 2 kali, dan pelunasan sebelum serah terima.',
+  'Mulai tahun kedua, perpanjangan domain dan hosting dibayar oleh Anda. Domain .biz.id saat ini sekitar Rp60 ribu per tahun. Domain .com atau .id juga bisa, dengan tambahan biaya.',
+  'Untuk sistem web, domain dan server dihitung terpisah dan saya rinci sebelum DP.',
 ];
 
 export const langkah = [

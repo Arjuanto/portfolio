@@ -15,11 +15,12 @@
 .price { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 48px; padding: 40px 0; border-top: 1px solid var(--line); }
 .price-name { font-family: var(--display); font-size: 32px; line-height: 1.15; }
 .price-body { margin-top: 12px; max-width: 560px; font-size: 17px; line-height: 1.6; color: var(--text); }
-.price-fit { margin-top: 12px; max-width: 560px; font-size: 15px; line-height: 1.55; color: var(--text); }
+.price-fit { margin-top: 8px; max-width: 560px; font-size: 15px; line-height: 1.55; color: var(--text); }
 .price-ask { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .price-amount { font-family: var(--display); font-size: 32px; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
 .price-ask .btn { gap: 10px; margin-top: 12px; }
 .price-terms { margin-top: 32px; max-width: 720px; font-size: 16px; line-height: 1.6; color: var(--text); }
+.price-terms li + li { margin-top: 10px; }
 
 /* Steps in the green block */
 .steps-title { margin-bottom: 48px; max-width: 800px; }

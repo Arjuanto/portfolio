@@ -1,6 +1,6 @@
 // Versi Indonesia untuk pemilik usaha lokal, tayang di /id. Isinya di data.js, tampilannya memakai
 // bagian yang sama dengan versi Inggris (../shared.jsx dan ../styles.css).
-import { profil, contoh, paket, langkah, sertifikat, linkWa, pesanUmum, pesanPaket } from './data.js';
+import { profil, contoh, paket, ketentuan, langkah, sertifikat, linkWa, pesanUmum, pesanPaket } from './data.js';
 import {
   useAfterLoad, useSmoothScroll, useSectionLinks, useTheme, useReveal,
   Header, HeroBand, CaseStudy, SectionNum, LazyMagnet, ExtLink, BackToTop, ClickSparks,
@@ -86,6 +86,7 @@ function Harga() {
                 <h3 className="price-name">{p.nama}</h3>
                 <p className="price-body">{p.isi}</p>
                 <p className="price-fit"><span className="muted">Cocok untuk:</span> {p.cocok}</p>
+                {p.domain && <p className="price-fit"><span className="muted">Sudah termasuk:</span> {p.domain}</p>}
               </div>
               <div className="price-ask">
                 {p.promo && <p className="badge">{p.promo}</p>}
@@ -98,9 +99,9 @@ function Harga() {
             </li>
           ))}
         </ul>
-        <p className="price-terms">
-          Berlaku untuk semua paket: DP 50%, revisi 2 kali, dan pelunasan sebelum serah terima. Biaya domain dan hosting saya rinci sebelum DP.
-        </p>
+        <ul className="price-terms">
+          {ketentuan.map((k) => <li key={k}>{k}</li>)}
+        </ul>
       </div>
     </section>
   );
