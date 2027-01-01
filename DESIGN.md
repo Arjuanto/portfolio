@@ -55,3 +55,13 @@ Oversized green section numbers ("01" to "05") next to a small label, plus the P
 ## Content rules
 
 Only claims Arjuanto can prove and explain in an interview. No statistics without a source, no testimonials, no em dashes in copy.
+
+## Indonesian page (/id)
+
+For business owners around Pangkalpinang, mostly on phones and arriving from a WhatsApp message. Same identity as the English page, with these differences:
+
+- A solid green button always opens a WhatsApp chat, so the main action is recognisable at a glance. Everything else stays ink or outline.
+- Prices are set as a printed price list, one row per package with the price on the right, not as three cards.
+- The green block carries the four steps from first chat to handover, because knowing what happens next is what this reader needs before sending a message.
+- On phones the screenshot comes before the text of each example, for visitors who skim.
+- No stack tags: this reader doesn't choose by framework.

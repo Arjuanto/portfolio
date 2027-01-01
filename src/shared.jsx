@@ -372,7 +372,7 @@ function Shot({ c }) {
   );
 }
 
-// facts: [term, text] rows under the summary; badge: a short word next to the title
+// facts: [term, text] rows under the summary; badge: a short word before the meta line
 export function CaseStudy({ c, facts, badge, placeholder }) {
   const hydrated = useHydrated();
   // when there's a screenshot, it already links to the first link (the live site), so that one isn't repeated as text
@@ -380,8 +380,8 @@ export function CaseStudy({ c, facts, badge, placeholder }) {
   return (
     <article className="case">
       <div>
-        <p className="eyebrow muted">{c.meta}</p>
-        <h3 className="case-title">{c.title}{badge && <span className="badge">{badge}</span>}</h3>
+        <p className="eyebrow muted">{badge && <span className="badge">{badge}</span>}{c.meta}</p>
+        <h3 className="case-title">{c.title}</h3>
         <p className="case-summary">{c.summary}</p>
         {c.stack && <Tags items={c.stack} />}
         <dl className="facts">

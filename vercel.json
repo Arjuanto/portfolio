@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/id", "destination": "/id/index.html" },
     { "source": "/for/:company", "destination": "/index.html" },
     { "source": "/for/:company/", "destination": "/index.html" }
   ]
